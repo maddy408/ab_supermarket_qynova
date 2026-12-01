@@ -8,6 +8,7 @@ import { ShinyButton } from '@/components/ui/shiny-button';
 const ContactSection = () => {
   const { settings } = useSettings();
   const cleanPhone = settings.phone ? settings.phone.replace(/[^0-9+]/g, '') : '+919791914224';
+  const cleanOwnerPhone = settings.owner_phone ? settings.owner_phone.replace(/[^0-9+]/g, '') : '+919486285457';
   const cleanWhatsapp = settings.whatsapp ? settings.whatsapp.replace(/[^0-9]/g, '') : '919791914224';
   const encodedAddress = encodeURIComponent(settings.address);
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}`;
@@ -68,6 +69,22 @@ const ContactSection = () => {
                   <span className="text-xs text-[#35131D]/75 uppercase font-semibold">Call Store Directly</span>
                   <p className="text-base font-bold text-[#50091D] group-hover:text-[#800F32] transition-colors">
                     {settings.phone}
+                  </p>
+                </div>
+              </a>
+
+              {/* Owner Personal Phone Action */}
+              <a
+                href={`tel:${cleanOwnerPhone}`}
+                className="flex items-center gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D7A64D]/50 hover:border-[#800F32] shadow-sm hover:shadow-md transition-all group"
+              >
+                <div className="w-12 h-12 rounded-xl bg-[#50091D] text-[#F3D58A] border border-[#D7A64D]/45 flex items-center justify-center shrink-0 group-hover:bg-[#800F32] group-hover:scale-105 transition-all shadow-sm">
+                  <Phone className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-xs text-[#35131D]/75 uppercase font-semibold">Owner Personal ({settings.owner_name})</span>
+                  <p className="text-base font-bold text-[#50091D] group-hover:text-[#800F32] transition-colors">
+                    {settings.owner_phone}
                   </p>
                 </div>
               </a>

@@ -83,6 +83,14 @@ const AboutSection = () => {
                 </div>
                 <p className="font-bold text-[#50091D] text-base">{settings.owner_name}</p>
                 <p className="text-xs text-[#35131D] mt-0.5">{settings.business_name}</p>
+                {settings.owner_phone && (
+                  <a
+                    href={`tel:${settings.owner_phone.replace(/[^0-9+]/g, '')}`}
+                    className="inline-block text-xs font-bold text-[#800F32] hover:underline mt-1"
+                  >
+                    {settings.owner_phone}
+                  </a>
+                )}
               </div>
 
               <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D7A64D]/50 shadow-sm hover:shadow-md transition-shadow">

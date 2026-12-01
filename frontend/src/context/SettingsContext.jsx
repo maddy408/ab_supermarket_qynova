@@ -7,6 +7,7 @@ const defaultSettings = {
   owner_name: 'A. BALA SUBRAMANIYAM',
   address: '10/717, Surandai Road, Pavoorchatram, Tamil Nadu, India.',
   phone: '+91 97919 14224',
+  owner_phone: '+91 94862 85457',
   whatsapp: '+91 97919 14224',
   email: 'absupermarket2011@gmail.com',
   category: 'Supermarket / Hypermarket / Grocery and Household Retail',

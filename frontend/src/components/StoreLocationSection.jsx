@@ -90,6 +90,11 @@ const StoreLocationSection = () => {
               <div className="text-sm text-[#35131D]">
                 <span className="font-semibold text-[#50091D]">Proprietor: </span>
                 {settings.owner_name}
+                {settings.owner_phone && (
+                  <span className="block text-xs font-bold text-[#800F32] mt-0.5">
+                    Personal: <a href={`tel:${settings.owner_phone.replace(/[^0-9+]/g, '')}`} className="hover:underline">{settings.owner_phone}</a>
+                  </span>
+                )}
               </div>
             </div>
 

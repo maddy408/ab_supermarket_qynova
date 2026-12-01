@@ -26,6 +26,7 @@ class Setting {
             'owner_name'      => $all['owner_name'] ?? 'A. BALA SUBRAMANIYAM',
             'address'         => $all['address'] ?? '10/717, Surandai Road, Pavoorchatram, Tamil Nadu, India.',
             'phone'           => $all['phone'] ?? '+91 97919 14224',
+            'owner_phone'     => $all['owner_phone'] ?? '+91 94862 85457',
             'whatsapp'        => $all['whatsapp'] ?? '+91 97919 14224',
             'email'           => $all['email'] ?? 'absupermarket2011@gmail.com',
             'category'        => $all['category'] ?? 'Supermarket / Hypermarket / Grocery and Household Retail',

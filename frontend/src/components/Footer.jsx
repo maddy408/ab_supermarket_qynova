@@ -135,6 +135,14 @@ const Footer = () => {
                   {settings.phone}
                 </a>
               </div>
+              {settings.owner_phone && (
+                <div className="flex items-center gap-2.5">
+                  <Phone className="w-4 h-4 gold-icon-glow shrink-0" />
+                  <a href={`tel:${settings.owner_phone.replace(/[^0-9+]/g, '')}`} className="hover:text-[#FCE694] transition-colors">
+                    {settings.owner_phone} (Owner)
+                  </a>
+                </div>
+              )}
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 gold-icon-glow shrink-0" />
                 <a href={`mailto:${settings.email}`} className="hover:text-[#FCE694] transition-colors break-all">
