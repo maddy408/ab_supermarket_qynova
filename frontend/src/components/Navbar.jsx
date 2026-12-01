@@ -1,7 +1,7 @@
 // frontend/src/components/Navbar.jsx
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X, Phone, MapPin, Store, ShieldCheck } from 'lucide-react';
+import { Menu, X, Phone, MapPin, Store } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 import { ShinyButton } from '@/components/ui/shiny-button';
 import BrandLogo from './BrandLogo';
@@ -25,7 +25,6 @@ const Navbar = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
 
-      // Update active nav item based on scroll position
       const scrollPos = window.scrollY + 140;
       let current = 'home';
       for (const link of navLinks) {
@@ -44,43 +43,35 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Top micro bar for quick business contact */}
-      <div className="bg-[#173F35] text-white/90 text-xs py-2 px-4 border-b border-white/10 hidden md:block">
+      {/* Top micro bar - White #FFFFFF with Burgundy accents */}
+      <div className="bg-[#FFFFFF] text-[#35131D] text-xs py-2 px-4 border-b border-[#D7A64D]/30 hidden md:block">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#E56A22]" />
+            <span className="flex items-center gap-1.5 text-[#35131D]">
+              <MapPin className="w-3.5 h-3.5 text-[#800F32]" />
               Pavoorchatram, Tamil Nadu
             </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <span className="flex items-center gap-1.5 text-[#35131D]">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
               {settings.opening_hours}
             </span>
           </div>
           <div className="flex items-center gap-6">
             <a
               href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`}
-              className="flex items-center gap-1.5 hover:text-[#E56A22] transition-colors"
+              className="flex items-center gap-1.5 text-[#50091D] hover:text-[#800F32] font-semibold transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#E56A22]" />
+              <Phone className="w-3.5 h-3.5 text-[#800F32]" />
               {settings.phone}
-            </a>
-            <a
-              href="/admin/login"
-              className="flex items-center gap-1 text-white/80 hover:text-white transition-colors"
-              title="Store Administrator Portal"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#E56A22]" />
-              Staff Login
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main White Sticky Navigation Header (#FFFFFF) */}
+      {/* Main Sticky Navbar - Clean White #FFFFFF */}
       <header
-        className={`sticky top-0 z-50 bg-[#FFFFFF]/95 backdrop-blur-md text-[#173F35] border-b border-[#173F35]/10 transition-all duration-300 ${
-          scrolled ? 'shadow-md py-2.5' : 'py-3.5'
+        className={`sticky top-0 z-50 w-full bg-[#FFFFFF]/95 backdrop-blur-md text-[#35131D] border-b border-[#D7A64D]/35 transition-all duration-300 ${
+          scrolled ? 'shadow-[0_8px_28px_-8px_rgba(80,9,29,0.14)] py-2.5' : 'py-3.5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -92,17 +83,17 @@ const Navbar = () => {
                 className="group-hover:scale-105 transition-transform duration-300"
               />
               <div className="flex flex-col">
-                <span className="text-lg sm:text-xl font-black tracking-tight leading-none text-[#173F35]">
+                <span className="text-lg sm:text-xl font-black tracking-tight leading-none text-[#50091D]">
                   AB SUPER MARKET
                 </span>
-                <span className="text-[10px] uppercase tracking-widest font-bold text-[#E56A22] mt-0.5">
+                <span className="text-[10px] uppercase tracking-widest font-bold text-[#800F32] mt-0.5">
                   Pavoorchatram
                 </span>
               </div>
             </a>
 
-            {/* Desktop Horizontal Navigation with Orange Active Link Indicator */}
-            <nav className="hidden lg:flex items-center gap-7">
+            {/* Desktop Horizontal Navigation */}
+            <nav className="hidden lg:flex items-center gap-2">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -110,8 +101,10 @@ const Navbar = () => {
                     key={link.id}
                     href={link.href}
                     onClick={() => setActiveSection(link.id)}
-                    className={`relative py-1.5 text-sm font-semibold tracking-wide transition-colors ${
-                      isActive ? 'text-[#E56A22]' : 'text-[#454B46] hover:text-[#173F35]'
+                    className={`relative px-3.5 py-2 rounded-xl text-sm font-semibold tracking-wide transition-colors ${
+                      isActive
+                        ? 'bg-[#FFF8ED] text-[#50091D]'
+                        : 'text-[#35131D] hover:text-[#800F32] hover:bg-[#FFF8ED]/70'
                     }`}
                   >
                     <span>{link.name}</span>
@@ -119,7 +112,7 @@ const Navbar = () => {
                       <motion.span
                         layoutId="navbar-active-indicator"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                        className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#E56A22]"
+                        className="absolute left-3 right-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#E6A832] via-[#FCE694] to-[#E6A832] shadow-[0_0_8px_rgba(230,168,50,0.65)]"
                       />
                     )}
                   </a>
@@ -127,9 +120,9 @@ const Navbar = () => {
               })}
             </nav>
 
-            {/* Right Side Orange CTA Button ("Find Our Store") */}
+            {/* Right Side Primary Gold CTA Button (#D7A64D bg / #280610 text) */}
             <div className="hidden lg:flex items-center gap-4">
-              <ShinyButton href="#location" variant="orange" className="px-5 py-2.5 text-sm">
+              <ShinyButton href="#location" className="px-5 py-2.5 text-sm">
                 <Store className="w-4 h-4" />
                 <span>Find Our Store</span>
               </ShinyButton>
@@ -138,7 +131,7 @@ const Navbar = () => {
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-[#173F35] hover:bg-[#EDF4EC] transition-colors"
+              className="lg:hidden p-2 rounded-lg text-[#50091D] hover:bg-[#FFF8ED] transition-colors"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -148,7 +141,7 @@ const Navbar = () => {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#FFFFFF] border-t border-[#173F35]/10 px-4 pt-3 pb-6 shadow-lg">
+          <div className="lg:hidden bg-[#FFFFFF] border-t border-[#D7A64D]/35 px-4 pt-3 pb-6 shadow-2xl">
             <nav className="flex flex-col gap-1">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
@@ -162,37 +155,30 @@ const Navbar = () => {
                     }}
                     className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-colors flex items-center justify-between ${
                       isActive
-                        ? 'bg-[#EDF4EC] text-[#E56A22]'
-                        : 'text-[#173F35] hover:text-[#E56A22] hover:bg-[#F7F4EA]'
+                        ? 'bg-[#FFF8ED] text-[#50091D] border border-[#D7A64D]/50'
+                        : 'text-[#35131D] hover:text-[#800F32] hover:bg-[#FFF8ED]/70'
                     }`}
                   >
                     <span>{link.name}</span>
-                    {isActive && <span className="w-2 h-2 rounded-full bg-[#E56A22]" />}
+                    {isActive && <span className="w-2 h-2 rounded-full bg-[#D7A64D]" />}
                   </a>
                 );
               })}
-              <div className="pt-4 mt-2 border-t border-[#173F35]/10 flex flex-col gap-2">
+              <div className="pt-4 mt-2 border-t border-[#E6A832]/35 flex flex-col gap-2">
                 <a
                   href="#location"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#E56A22] hover:bg-[#2E7658] text-white font-bold text-center shadow-md transition-colors"
+                  className="gold-btn-shine w-full flex items-center justify-center gap-2 py-3 rounded-xl font-extrabold text-center transition-all"
                 >
                   <Store className="w-4 h-4" />
                   <span>Find Our Store</span>
                 </a>
                 <a
                   href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[#173F35]/20 text-[#173F35] text-sm font-semibold hover:border-[#2E7658] hover:text-[#2E7658] transition-colors"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[#D7A64D]/60 text-[#50091D] text-sm font-semibold hover:bg-[#FFF8ED] transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-[#E56A22]" />
+                  <Phone className="w-4 h-4 text-[#800F32]" />
                   <span>Call: {settings.phone}</span>
-                </a>
-                <a
-                  href="/admin/login"
-                  className="text-xs text-center text-[#454B46] hover:text-[#173F35] pt-2 flex items-center justify-center gap-1 font-semibold"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#E56A22]" />
-                  <span>Staff / Admin Login</span>
                 </a>
               </div>
             </nav>

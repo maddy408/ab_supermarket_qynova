@@ -13,7 +13,7 @@ const BrandLogo = ({ size = 'md', className = '' }) => {
   return (
     <div
       className={cn(
-        'rounded-2xl bg-[#FFFFFF] p-0.5 shadow-sm border border-[#173F35]/10 flex items-center justify-center overflow-hidden shrink-0',
+        'rounded-2xl bg-[#FFF8ED] p-0.5 shadow-sm border border-[#D7A64D]/50 flex items-center justify-center overflow-hidden shrink-0',
         sizeClasses[size] || sizeClasses.md,
         className
       )}

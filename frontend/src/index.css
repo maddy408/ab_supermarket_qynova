@@ -2,12 +2,18 @@
 
 @layer base {
   :root {
-    --color-brand-forest: #173F35;
-    --color-brand-fresh: #2E7658;
-    --color-brand-orange: #E56A22;
-    --color-brand-cream: #F7F4EA;
-    --color-brand-hero: #EDF4EC;
-    --color-brand-text: #454B46;
+    --color-primary-burgundy: #50091D;
+    --color-secondary-wine: #800F32;
+    --color-dark-wine: #280610;
+    --color-accent-gold: #E6A832;
+    --color-light-gold: #FCE694;
+    --color-deep-gold: #B97410;
+    --color-cream: #F3E4CC;
+    --color-light-cream: #FFF8ED;
+    --color-text-dark: #35131D;
+    --color-text-light: #FFF8ED;
+    --color-text-muted: #BFAE9D;
+    --color-border-gold: #E6A832;
   }
 
   html {
@@ -20,29 +26,35 @@
 }
 
 /* Custom utility classes */
-.bg-brand-orange {
-  background-color: #E56A22;
+.bg-brand-burgundy {
+  background-color: #50091D;
 }
-.bg-brand-forest {
-  background-color: #173F35;
+.bg-brand-wine {
+  background-color: #800F32;
+}
+.bg-brand-deep-wine {
+  background-color: #280610;
+}
+.bg-brand-gold {
+  background: linear-gradient(135deg, #FCE694 0%, #E6A832 52%, #B97410 100%);
 }
 .bg-brand-cream {
-  background-color: #F7F4EA;
+  background-color: #F3E4CC;
 }
-.bg-brand-hero {
-  background-color: #EDF4EC;
+.bg-brand-light-cream {
+  background-color: #FFF8ED;
 }
-.text-brand-orange {
-  color: #E56A22;
+.text-brand-gold {
+  color: #E6A832;
 }
-.text-brand-forest {
-  color: #173F35;
+.text-brand-burgundy {
+  color: #50091D;
 }
-.text-brand-text {
-  color: #454B46;
+.text-brand-dark {
+  color: #35131D;
 }
-.border-brand-orange {
-  border-color: #E56A22;
+.border-brand-gold {
+  border-color: #E6A832;
 }
 
 /* Custom scrollbar */
@@ -50,17 +62,17 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F7F4EA;
+  background: #FFFFFF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #173F35;
+  background: #50091D;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2E7658;
+  background: #800F32;
 }
 
-/* Light-Theme Interactive Spotlight Card ([data-glow]) */
+/* Burgundy & Champagne Gold Spotlight Card ([data-glow]) */
 [data-glow]::before,
 [data-glow]::after {
   pointer-events: none;
@@ -87,7 +99,7 @@
     calc(var(--spotlight-size, 260px) * 0.85) calc(var(--spotlight-size, 260px) * 0.85) at
     calc(var(--x, -999) * 1px)
     calc(var(--y, -999) * 1px),
-    hsl(var(--hue, 155) 75% 42% / 0.95),
+    hsl(var(--hue, 42) 88% 55% / 0.98),
     transparent 100%
   );
 }
@@ -97,7 +109,7 @@
     calc(var(--spotlight-size, 260px) * 0.45) calc(var(--spotlight-size, 260px) * 0.45) at
     calc(var(--x, -999) * 1px)
     calc(var(--y, -999) * 1px),
-    hsl(var(--hue, 155) 90% 62% / 0.7),
+    hsl(var(--hue, 45) 96% 76% / 0.88),
     transparent 100%
   );
 }
@@ -107,7 +119,7 @@
     calc(var(--spotlight-size, 260px) * 1.1) calc(var(--spotlight-size, 260px) * 1.1) at
     calc(var(--x, -999) * 1px)
     calc(var(--y, -999) * 1px),
-    hsl(var(--hue, 155) 70% 45% / 0.08),
+    hsl(var(--hue, 42) 85% 58% / 0.14),
     transparent 75%
   );
   opacity: 0;
@@ -120,7 +132,7 @@
   opacity: 1;
 }
 
-/* Shiny CTA Button (@property registrations + AB Super Market Forest/Fresh Green & Orange theme) */
+/* Shiny CTA Button (Burgundy + Champagne Gold Luxury Theme) */
 @property --gradient-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -141,21 +153,125 @@
 
 @property --gradient-shine {
   syntax: "<color>";
-  initial-value: #ffffff;
+  initial-value: #FFF8ED;
   inherits: false;
 }
 
 @layer components {
+  /* Luminous Metallic Shining Gold Badge Pill */
+  .gold-badge-shine {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #F6CF65 0%, #DF9B23 50%, #B8720C 100%);
+    color: #FFFDF6;
+    border: 1.5px solid rgba(252, 232, 152, 0.9);
+    text-shadow: 0 1px 2px rgba(95, 48, 0, 0.45);
+    box-shadow:
+      0 4px 16px -2px rgba(217, 146, 29, 0.5),
+      0 0 14px rgba(252, 230, 148, 0.35),
+      inset 0 1.5px 1.5px rgba(255, 252, 224, 0.85),
+      inset 0 -1.5px 2px rgba(132, 74, 4, 0.35);
+  }
+
+  .gold-badge-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 25%,
+      rgba(255, 250, 215, 0.55) 48%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: goldSheenSweep 4.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Standalone Shining Metallic Gold Button */
+  .gold-btn-shine {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #FCE79B 0%, #E8AA34 48%, #C47F14 100%);
+    color: #280610;
+    border: 1.5px solid rgba(252, 230, 148, 0.9);
+    box-shadow:
+      0 6px 20px -4px rgba(217, 150, 32, 0.55),
+      0 0 16px rgba(252, 230, 148, 0.35),
+      inset 0 1.5px 1.5px rgba(255, 252, 230, 0.9),
+      inset 0 -2px 3px rgba(138, 78, 5, 0.3);
+    transition: transform 200ms ease, box-shadow 250ms ease, filter 250ms ease;
+  }
+
+  .gold-btn-shine:hover {
+    background: linear-gradient(145deg, #FFF1B8 0%, #F2BA49 48%, #D18C1D 100%);
+    transform: translateY(-1px);
+    box-shadow:
+      0 10px 26px -4px rgba(224, 160, 38, 0.65),
+      0 0 22px rgba(252, 230, 148, 0.5),
+      inset 0 1.5px 2px rgba(255, 253, 238, 0.95);
+  }
+
+  /* Metallic Shining Gold Heading Text (High-Contrast on White/Light Backgrounds) */
+  .text-gold-shine {
+    background: linear-gradient(
+      110deg,
+      #9C5F09 0%,
+      #D99520 22%,
+      #FCE38A 44%,
+      #BD7610 62%,
+      #EAB03C 82%,
+      #9C5F09 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 8px rgba(217, 146, 29, 0.28));
+    animation: goldTextShine 4.5s linear infinite;
+  }
+
+  /* Bright Luminous Gold Text (For Dark Burgundy Banners / Footers) */
+  .text-gold-shine-bright {
+    background: linear-gradient(
+      110deg,
+      #FCE79A 0%,
+      #F2BA45 28%,
+      #FFF5C8 50%,
+      #D9921E 72%,
+      #FCE79A 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(252, 230, 148, 0.42));
+    animation: goldTextShine 4.5s linear infinite;
+  }
+
+  /* Luminous Gold Check Circle */
+  .gold-check-circle {
+    background: linear-gradient(145deg, #FCE79B 0%, #E09F24 55%, #B8720C 100%);
+    color: #280610;
+    border: 1px solid rgba(255, 245, 198, 0.9);
+    box-shadow: 0 2px 10px rgba(224, 159, 36, 0.48), inset 0 1px 1px rgba(255, 253, 232, 0.9);
+  }
+
+  .gold-icon-glow {
+    color: #E6A832;
+    filter: drop-shadow(0 0 6px rgba(230, 168, 50, 0.55));
+  }
+
   .shiny-cta {
-    --shiny-cta-bg: #173F35;
-    --shiny-cta-bg-subtle: #2E7658;
-    --shiny-cta-fg: #FFFFFF;
-    --shiny-cta-highlight: #E56A22;
-    --shiny-cta-highlight-subtle: #FFAE73;
+    --shiny-cta-bg: #E6A832;
+    --shiny-cta-bg-hover: #FCE694;
+    --shiny-cta-fg: #280610;
+    --shiny-cta-highlight: #FFF6CC;
+    --shiny-cta-highlight-subtle: #FFFFFF;
     --animation: gradient-angle linear infinite;
-    --duration: 3.5s;
+    --duration: 3.2s;
     --shadow-size: 2px;
-    --transition: 600ms cubic-bezier(0.25, 1, 0.5, 1);
+    --transition: 500ms cubic-bezier(0.25, 1, 0.5, 1);
 
     isolation: isolate;
     position: relative;
@@ -169,12 +285,12 @@
     font-family: "Inter", sans-serif;
     font-size: 0.95rem;
     line-height: 1.25;
-    font-weight: 700;
-    border: 1.5px solid transparent;
+    font-weight: 800;
+    border: 1.5px solid rgba(252, 230, 148, 0.92);
     border-radius: 9999px;
     color: var(--shiny-cta-fg);
     text-decoration: none;
-    background: linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
+    background: linear-gradient(145deg, #FCE79B 0%, #E8AA34 50%, #C47F14 100%) padding-box,
       conic-gradient(
         from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
         transparent,
@@ -183,16 +299,32 @@
         var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
         transparent calc(var(--gradient-percent) * 4)
       ) border-box;
-    box-shadow: 0 8px 20px -6px rgba(23, 63, 53, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-    transition: background var(--transition), transform 200ms ease, box-shadow 250ms ease, --gradient-angle-offset var(--transition), --gradient-percent var(--transition), --gradient-shine var(--transition);
+    box-shadow:
+      0 8px 24px -4px rgba(217, 150, 32, 0.58),
+      0 0 18px rgba(252, 230, 148, 0.4),
+      inset 0 1.5px 1.5px rgba(255, 252, 230, 0.92),
+      inset 0 -2px 4px rgba(138, 78, 5, 0.32);
+    transition: background var(--transition), transform 200ms ease, box-shadow 250ms ease, color 200ms ease, --gradient-angle-offset var(--transition), --gradient-percent var(--transition), --gradient-shine var(--transition);
   }
 
-  .shiny-cta.shiny-cta-orange {
-    --shiny-cta-bg: #E56A22;
-    --shiny-cta-bg-subtle: #173F35;
-    --shiny-cta-highlight: #FFFFFF;
-    --shiny-cta-highlight-subtle: #EDF4EC;
-    box-shadow: 0 8px 22px -6px rgba(229, 106, 34, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  /* Secondary Burgundy Variant */
+  .shiny-cta.shiny-cta-secondary {
+    --shiny-cta-bg: #50091D;
+    --shiny-cta-bg-hover: #800F32;
+    --shiny-cta-fg: #FFF8ED;
+    --shiny-cta-highlight: #E6A832;
+    --shiny-cta-highlight-subtle: #FCE694;
+    border-color: rgba(230, 168, 50, 0.85);
+    background: linear-gradient(135deg, #50091D, #680B27) padding-box,
+      conic-gradient(
+        from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+        transparent,
+        var(--shiny-cta-highlight) var(--gradient-percent),
+        var(--gradient-shine) calc(var(--gradient-percent) * 2),
+        var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
+        transparent calc(var(--gradient-percent) * 4)
+      ) border-box;
+    box-shadow: 0 8px 22px -6px rgba(80, 9, 29, 0.35), inset 0 0 0 1px rgba(230, 168, 50, 0.35);
   }
 
   .shiny-cta::before,
@@ -211,7 +343,6 @@
     translate: 0 1px;
   }
 
-  /* Subtle dots shimmer pattern */
   .shiny-cta::before {
     --size: calc(100% - var(--shadow-size) * 3);
     --position: 2px;
@@ -220,7 +351,7 @@
     height: var(--size);
     background: radial-gradient(
       circle at var(--position) var(--position),
-      rgba(255, 255, 255, 0.85) calc(var(--position) / 4),
+      rgba(255, 250, 225, 0.85) calc(var(--position) / 4),
       transparent 0
     ) padding-box;
     background-size: var(--space) var(--space);
@@ -232,11 +363,10 @@
       black
     );
     border-radius: inherit;
-    opacity: 0.22;
+    opacity: 0.25;
     z-index: -1;
   }
 
-  /* Inner shimmer sweep */
   .shiny-cta::after {
     --animation: shimmer linear infinite;
     width: 100%;
@@ -244,11 +374,11 @@
     background: linear-gradient(
       -50deg,
       transparent,
-      var(--shiny-cta-highlight),
+      rgba(255, 250, 220, 0.78),
       transparent
     );
-    mask-image: radial-gradient(circle at bottom, transparent 40%, black);
-    opacity: 0.35;
+    mask-image: radial-gradient(circle at bottom, transparent 35%, black);
+    opacity: 0.42;
   }
 
   .shiny-cta > span::before {
@@ -261,7 +391,6 @@
     animation: calc(var(--duration) * 1.5) breathe linear infinite;
   }
 
-  /* Continuous subtle shine + hover boost */
   .shiny-cta,
   .shiny-cta::before,
   .shiny-cta::after {
@@ -270,20 +399,58 @@
   }
 
   .shiny-cta:is(:hover, :focus-visible) {
-    --shiny-cta-bg: #2E7658;
+    background: linear-gradient(145deg, #FFF1B8 0%, #F2BA49 48%, #D18C1D 100%) padding-box,
+      conic-gradient(
+        from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+        transparent,
+        var(--shiny-cta-highlight) var(--gradient-percent),
+        var(--gradient-shine) calc(var(--gradient-percent) * 2),
+        var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
+        transparent calc(var(--gradient-percent) * 4)
+      ) border-box;
     --gradient-percent: 20%;
     --gradient-angle-offset: 95deg;
     --gradient-shine: var(--shiny-cta-highlight-subtle);
     transform: translateY(-2px);
-    box-shadow: 0 12px 26px -6px rgba(46, 118, 88, 0.4);
+    box-shadow:
+      0 12px 28px -4px rgba(224, 160, 38, 0.68),
+      0 0 24px rgba(252, 230, 148, 0.55),
+      inset 0 1.5px 2px rgba(255, 253, 238, 0.95);
   }
 
-  .shiny-cta.shiny-cta-orange:is(:hover, :focus-visible) {
-    --shiny-cta-bg: #2E7658;
+  .shiny-cta.shiny-cta-secondary:is(:hover, :focus-visible) {
+    background: linear-gradient(135deg, #800F32, #800F32) padding-box,
+      conic-gradient(
+        from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+        transparent,
+        var(--shiny-cta-highlight) var(--gradient-percent),
+        var(--gradient-shine) calc(var(--gradient-percent) * 2),
+        var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
+        transparent calc(var(--gradient-percent) * 4)
+      ) border-box;
+    box-shadow: 0 12px 26px -6px rgba(128, 15, 50, 0.45);
   }
 
   .shiny-cta:is(:hover, :focus-visible) > span::before {
-    opacity: 0.75;
+    opacity: 0.45;
+  }
+}
+
+@keyframes goldTextShine {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes goldSheenSweep {
+  0%, 35% {
+    transform: translateX(-130%);
+  }
+  75%, 100% {
+    transform: translateX(130%);
   }
 }
 

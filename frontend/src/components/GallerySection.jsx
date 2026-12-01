@@ -86,7 +86,7 @@ const GallerySection = () => {
   };
 
   return (
-    <section id="gallery" className="py-20 lg:py-28 bg-[#FFFFFF] relative border-y border-[#173F35]/10">
+    <section id="gallery" className="py-20 lg:py-28 bg-[#FFFFFF] relative border-y border-[#D7A64D]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
@@ -97,14 +97,14 @@ const GallerySection = () => {
           transition={{ duration: 0.55 }}
           className="text-center max-w-3xl mx-auto mb-16 space-y-4"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E56A22] text-white text-xs font-extrabold tracking-wider uppercase shadow-sm">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="gold-badge-shine inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase">
+            <Sparkles className="w-3.5 h-3.5 text-[#FFF9DC]" />
             <span>STORE TOUR &amp; ATMOSPHERE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#173F35] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#50091D] tracking-tight">
             Take a Visual Tour of AB Super Market
           </h2>
-          <p className="text-[#454B46] text-base sm:text-lg">
+          <p className="text-[#35131D] text-base sm:text-lg">
             A glimpse into our bright packaged-goods aisles, chilled dairy coolers, and welcoming shopping atmosphere.
           </p>
         </motion.div>
@@ -120,7 +120,7 @@ const GallerySection = () => {
               transition={{ duration: 0.45, delay: (idx % 4) * 0.08 }}
               whileHover={{ y: -5 }}
               onClick={() => openLightbox(idx)}
-              className="group relative h-72 rounded-3xl overflow-hidden cursor-pointer bg-[#EDF4EC] border border-[#173F35]/10 shadow-sm hover:shadow-2xl transition-shadow duration-300"
+              className="group relative h-72 rounded-3xl overflow-hidden cursor-pointer bg-[#F3E4CC] border border-[#D7A64D]/45 shadow-sm hover:shadow-2xl transition-shadow duration-300"
             >
               <img
                 src={item.image}
@@ -128,13 +128,13 @@ const GallerySection = () => {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#173F35]/90 via-[#173F35]/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
-                <span className="text-xs uppercase tracking-wider font-bold text-[#E56A22]">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#280610]/92 via-[#50091D]/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-[#FFF8ED]">
+                <span className="text-xs uppercase tracking-wider font-bold text-[#FCE694]">
                   {item.category}
                 </span>
                 <h3 className="text-lg font-bold tracking-tight mt-1">{item.title}</h3>
-                <div className="mt-3 flex items-center gap-2 text-xs text-white/90">
-                  <Eye className="w-4 h-4 text-[#E56A22]" />
+                <div className="mt-3 flex items-center gap-2 text-xs text-[#FFF8ED]/90">
+                  <Eye className="w-4 h-4 text-[#FCE694] gold-icon-glow" />
                   <span>Click to view full photo</span>
                 </div>
               </div>
@@ -151,13 +151,13 @@ const GallerySection = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#173F35]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#280610]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
             onClick={closeLightbox}
           >
             {/* Close button */}
             <button
               onClick={closeLightbox}
-              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-[#E56A22] text-white flex items-center justify-center transition-colors z-50"
+              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-[#50091D]/80 border border-[#D7A64D]/55 hover:bg-[#D7A64D] hover:text-[#280610] text-[#FFF8ED] flex items-center justify-center transition-colors z-50"
               aria-label="Close image modal"
             >
               <X className="w-6 h-6" />
@@ -166,7 +166,7 @@ const GallerySection = () => {
             {/* Previous button */}
             <button
               onClick={prevImage}
-              className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-[#2E7658] text-white flex items-center justify-center transition-all z-50"
+              className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#50091D]/80 border border-[#D7A64D]/55 hover:bg-[#800F32] hover:border-[#F3D58A] text-[#FFF8ED] flex items-center justify-center transition-all z-50"
               aria-label="Previous image"
             >
               <ChevronLeft className="w-7 h-7" />
@@ -175,7 +175,7 @@ const GallerySection = () => {
             {/* Next button */}
             <button
               onClick={nextImage}
-              className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-[#2E7658] text-white flex items-center justify-center transition-all z-50"
+              className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#50091D]/80 border border-[#D7A64D]/55 hover:bg-[#800F32] hover:border-[#F3D58A] text-[#FFF8ED] flex items-center justify-center transition-all z-50"
               aria-label="Next image"
             >
               <ChevronRight className="w-7 h-7" />
@@ -187,29 +187,29 @@ const GallerySection = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="max-w-4xl w-full bg-[#FFFFFF] rounded-3xl overflow-hidden border border-white/20 shadow-2xl"
+              className="max-w-4xl w-full bg-[#FFF8ED] rounded-3xl overflow-hidden border border-[#D7A64D]/60 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative max-h-[70vh] bg-[#EDF4EC] flex items-center justify-center overflow-hidden">
+              <div className="relative max-h-[70vh] bg-[#280610] flex items-center justify-center overflow-hidden">
                 <img
                   src={galleryItems[activeImageIndex].image}
                   alt={galleryItems[activeImageIndex].title}
                   className="max-h-[70vh] w-auto object-contain"
                 />
               </div>
-              <div className="p-6 bg-[#FFFFFF] text-[#454B46] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div className="p-6 bg-[#FFF8ED] text-[#35131D] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <span className="text-xs uppercase font-extrabold tracking-widest text-[#E56A22]">
+                  <span className="text-xs uppercase font-extrabold tracking-widest text-[#800F32]">
                     {galleryItems[activeImageIndex].category} • {activeImageIndex + 1} of {galleryItems.length}
                   </span>
-                  <h3 className="text-xl font-bold mt-1 text-[#173F35]">
+                  <h3 className="text-xl font-bold mt-1 text-[#50091D]">
                     {galleryItems[activeImageIndex].title}
                   </h3>
-                  <p className="text-sm text-[#454B46] mt-1 max-w-xl">
+                  <p className="text-sm text-[#35131D] mt-1 max-w-xl">
                     {galleryItems[activeImageIndex].description}
                   </p>
                 </div>
-                <span className="text-xs px-3 py-1.5 rounded-full bg-[#EDF4EC] text-[#173F35] font-semibold shrink-0">
+                <span className="text-xs px-3 py-1.5 rounded-full bg-[#F3E4CC] border border-[#D7A64D]/50 text-[#50091D] font-semibold shrink-0">
                   AB Super Market, Pavoorchatram
                 </span>
               </div>

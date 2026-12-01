@@ -31,60 +31,39 @@ class Department {
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
-        return $stmt->fetchAll();
+        $rows = $stmt->fetchAll();
+
+        return array_map([$this, 'normalizeRow'], $rows);
     }
 
     public function getById(int $id): ?array {
         $stmt = $this->db->prepare("SELECT * FROM departments WHERE id = :id LIMIT 1");
         $stmt->execute([':id' => $id]);
         $row = $stmt->fetch();
-        return $row ?: null;
+        return $row ? $this->normalizeRow($row) : null;
     }
 
-    public function update(int $id, array $data): bool {
-        $allowedFields = ['name', 'description', 'image_url', 'group_id', 'group_name', 'tag', 'display_order', 'is_active'];
-        $updates = [];
-        $params = [':id' => $id];
+    private function normalizeRow(array $row): array {
+        $row['id'] = (int)($row['id'] ?? 0);
+        $row['display_order'] = (int)($row['display_order'] ?? 0);
+        $row['is_active'] = (int)($row['is_active'] ?? 1);
 
-        foreach ($allowedFields as $field) {
-            if (array_key_exists($field, $data)) {
-                $updates[] = "`$field` = :$field";
-                $params[":$field"] = $data[$field];
+        $code = trim((string)($row['code'] ?? ''));
+        $imageUrl = trim((string)($row['image_url'] ?? ''));
+
+        if ($imageUrl === '' && $code !== '') {
+            $imageUrl = "/assets/images/departments/{$code}.jpg";
+        } elseif (str_starts_with($imageUrl, '/uploads/departments/')) {
+            // Ensure local backend upload actually exists; if missing on host, fall back to built-in asset
+            $diskPath = __DIR__ . '/../public' . $imageUrl;
+            if (!is_file($diskPath) && $code !== '') {
+                $imageUrl = "/assets/images/departments/{$code}.jpg";
             }
         }
 
-        if (empty($updates)) {
-            return false;
-        }
+        $row['image_url'] = $imageUrl;
+        $row['fallback_image'] = $code !== '' ? "/assets/images/departments/{$code}.jpg" : '/assets/images/promo-banner.jpg';
 
-        $sql = "UPDATE departments SET " . implode(', ', $updates) . " WHERE id = :id";
-        $stmt = $this->db->prepare($sql);
-        return $stmt->execute($params);
-    }
-
-    public function create(array $data): ?array {
-        $sql = "INSERT INTO departments (code, name, description, image_url, group_id, group_name, tag, display_order, is_active) 
-                VALUES (:code, :name, :description, :image_url, :group_id, :group_name, :tag, :display_order, :is_active)";
-
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute([
-            ':code'          => $data['code'],
-            ':name'          => $data['name'],
-            ':description'   => $data['description'],
-            ':image_url'     => $data['image_url'],
-            ':group_id'      => $data['group_id'] ?? 'grocery-food',
-            ':group_name'    => $data['group_name'] ?? 'Grocery & Food Essentials',
-            ':tag'           => $data['tag'] ?? 'In-Store',
-            ':display_order' => (int)($data['display_order'] ?? 0),
-            ':is_active'     => isset($data['is_active']) ? (int)$data['is_active'] : 1,
-        ]);
-
-        $id = (int)$this->db->lastInsertId();
-        return $this->getById($id);
-    }
-
-    public function delete(int $id): bool {
-        $stmt = $this->db->prepare("DELETE FROM departments WHERE id = :id");
-        return $stmt->execute([':id' => $id]);
+        return $row;
     }
 }

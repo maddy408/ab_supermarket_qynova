@@ -1,6 +1,7 @@
 -- ==============================================================================
 -- AB SUPER MARKET - DATABASE SCHEMA (MySQL 8+)
 -- Character set: UTF8MB4, Collation: utf8mb4_unicode_ci
+-- Public Landing Page Display Tables Only
 -- ==============================================================================
 
 CREATE DATABASE IF NOT EXISTS `ab_supermarket`
@@ -10,50 +11,8 @@ CREATE DATABASE IF NOT EXISTS `ab_supermarket`
 USE `ab_supermarket`;
 
 -- ------------------------------------------------------------------------------
--- Table 1: admin_users
--- Secure administrator authentication
--- ------------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `admin_users` (
-  `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  `name` VARCHAR(100) NOT NULL,
-  `username` VARCHAR(50) NOT NULL UNIQUE,
-  `email` VARCHAR(150) NOT NULL UNIQUE,
-  `password_hash` VARCHAR(255) NOT NULL,
-  `role` VARCHAR(20) NOT NULL DEFAULT 'admin',
-  `status` ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
-  `last_login_at` DATETIME NULL,
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  INDEX `idx_admin_username` (`username`),
-  INDEX `idx_admin_status` (`status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- ------------------------------------------------------------------------------
--- Table 2: contact_enquiries
--- Customer enquiries submitted via public contact form
--- ------------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `contact_enquiries` (
-  `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  `enquiry_number` VARCHAR(30) NOT NULL UNIQUE,
-  `full_name` VARCHAR(100) NOT NULL,
-  `phone` VARCHAR(20) NOT NULL,
-  `email` VARCHAR(150) NULL,
-  `subject` VARCHAR(150) NOT NULL,
-  `message` TEXT NOT NULL,
-  `status` ENUM('NEW', 'READ', 'IN_PROGRESS', 'RESOLVED', 'CLOSED') NOT NULL DEFAULT 'NEW',
-  `admin_notes` TEXT NULL,
-  `ip_address` VARCHAR(45) NULL,
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  INDEX `idx_enquiries_phone` (`phone`),
-  INDEX `idx_enquiries_status` (`status`),
-  INDEX `idx_enquiries_created_at` (`created_at`),
-  INDEX `idx_enquiries_number` (`enquiry_number`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- ------------------------------------------------------------------------------
--- Table 3: website_settings
--- Centralised dynamic public business settings
+-- Table 1: website_settings
+-- Centralised public business contact and display settings
 -- ------------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `website_settings` (
   `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -64,22 +23,7 @@ CREATE TABLE IF NOT EXISTS `website_settings` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------------------------
--- Table 4: activity_logs
--- Audit log of admin actions (status change, notes, settings updates, etc.)
--- ------------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `activity_logs` (
-  `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  `admin_id` INT UNSIGNED NULL,
-  `action` VARCHAR(50) NOT NULL,
-  `description` TEXT NOT NULL,
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  INDEX `idx_activity_admin` (`admin_id`),
-  INDEX `idx_activity_created` (`created_at`),
-  CONSTRAINT `fk_activity_admin` FOREIGN KEY (`admin_id`) REFERENCES `admin_users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- ------------------------------------------------------------------------------
--- Table 5: departments
+-- Table 2: departments
 -- Supermarket product departments and category visual showcases
 -- ------------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `departments` (

@@ -31,7 +31,14 @@ try {
     }
     $seedSql = file_get_contents($seedFile);
     $rawPdo->exec($seedSql);
-    echo "✓ Seed data executed successfully (admin & initial settings inserted).\n";
+    echo "✓ Seed data executed successfully (public settings & departments inserted).\n";
+
+    $cleanupFile = __DIR__ . '/../../database/cleanup_admin_and_inquiries.sql';
+    if (file_exists($cleanupFile)) {
+        $cleanupSql = file_get_contents($cleanupFile);
+        $rawPdo->exec($cleanupSql);
+        echo "✓ Legacy cleanup verified (no admin or inquiry tables present).\n";
+    }
 
     echo "\nDatabase migration completed successfully!\n";
 } catch (Exception $e) {

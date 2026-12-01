@@ -4,19 +4,22 @@ import { cn } from '@/lib/utils';
 export interface GlowCardProps {
   children?: ReactNode;
   className?: string;
-  glowColor?: 'blue' | 'purple' | 'green' | 'red' | 'orange';
+  glowColor?: 'blue' | 'purple' | 'green' | 'red' | 'orange' | 'gold' | 'wine';
   size?: 'sm' | 'md' | 'lg';
   width?: string | number;
   height?: string | number;
-  customSize?: boolean; // When true, ignores size prop and uses width/height or className
+  customSize?: boolean;
+  variant?: 'white' | 'cream' | 'burgundy';
 }
 
 const glowColorMap = {
   blue: { base: 220, spread: 120 },
   purple: { base: 280, spread: 120 },
-  green: { base: 155, spread: 35 }, // Fresh/Forest green matching #2E7658 & #173F35
-  red: { base: 0, spread: 60 },
-  orange: { base: 22, spread: 25 },  // Warm orange matching #E56A22
+  green: { base: 42, spread: 14 },  // Mapped to Luminous Metallic Gold (#E6A832 / #FCE694)
+  red: { base: 342, spread: 15 },   // Wine Red (#800F32)
+  orange: { base: 342, spread: 20 },// Wine Red / Burgundy glow
+  gold: { base: 42, spread: 14 },
+  wine: { base: 342, spread: 18 },
 };
 
 const sizeMap = {
@@ -28,11 +31,12 @@ const sizeMap = {
 const GlowCard: React.FC<GlowCardProps> = ({
   children,
   className = '',
-  glowColor = 'green',
+  glowColor = 'gold',
   size = 'md',
   width,
   height,
   customSize = false,
+  variant = 'white',
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -55,12 +59,11 @@ const GlowCard: React.FC<GlowCardProps> = ({
     return () => document.removeEventListener('pointermove', syncPointer);
   }, []);
 
-  const { base, spread } = glowColorMap[glowColor];
+  const { base, spread } = glowColorMap[glowColor] || glowColorMap.gold;
+  const bg = variant === 'burgundy' ? '#50091D' : variant === 'cream' ? '#FFF8ED' : '#FFFFFF';
 
   const getSizeClasses = () => {
-    if (customSize) {
-      return '';
-    }
+    if (customSize) return '';
     return sizeMap[size];
   };
 
@@ -69,14 +72,14 @@ const GlowCard: React.FC<GlowCardProps> = ({
       '--base': base,
       '--spread': spread,
       '--radius': '24',
-      '--border': '2',
-      '--backdrop': '#FFFFFF',
-      '--backup-border': 'rgba(23, 63, 53, 0.12)',
+      '--border': '1.5',
+      '--backdrop': bg,
+      '--backup-border': 'rgba(230, 168, 50, 0.45)',
       '--size': '260',
-      '--border-size': 'calc(var(--border, 2) * 1px)',
+      '--border-size': 'calc(var(--border, 1.5) * 1px)',
       '--spotlight-size': 'calc(var(--size, 260) * 1px)',
       '--hue': 'calc(var(--base) + (var(--xp, 0) * var(--spread, 0)))',
-      backgroundColor: '#FFFFFF',
+      backgroundColor: bg,
       border: 'var(--border-size) solid var(--backup-border)',
       position: 'relative',
     };
@@ -99,11 +102,10 @@ const GlowCard: React.FC<GlowCardProps> = ({
       className={cn(
         getSizeClasses(),
         !customSize && 'aspect-[3/4]',
-        'rounded-2xl sm:rounded-3xl relative bg-[#FFFFFF] shadow-sm hover:shadow-xl transition-shadow duration-300',
+        'rounded-2xl sm:rounded-3xl relative shadow-[0_8px_24px_-10px_rgba(80,9,29,0.16)] hover:shadow-[0_14px_32px_-8px_rgba(80,9,29,0.24)] transition-shadow duration-300',
         className
       )}
     >
-      {/* Subtle surface radial highlight on hover */}
       <div
         aria-hidden="true"
         data-glow-surface

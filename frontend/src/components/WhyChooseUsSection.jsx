@@ -60,7 +60,7 @@ const benefits = [
 
 const WhyChooseUsSection = () => {
   return (
-    <section id="why-us" className="py-16 lg:py-24 bg-[#F7F4EA] relative">
+    <section id="why-us" className="py-16 lg:py-24 bg-[#FFFFFF] relative border-t border-[#D7A64D]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -71,19 +71,19 @@ const WhyChooseUsSection = () => {
           transition={{ duration: 0.5 }}
           className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E56A22] text-white text-xs font-extrabold tracking-wider uppercase shadow-sm">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="gold-badge-shine inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase">
+            <Sparkles className="w-3.5 h-3.5 text-[#FFF9DC]" />
             <span>THE AB SUPER MARKET ADVANTAGE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#173F35] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#50091D] tracking-tight">
             Why Choose AB Super Market
           </h2>
-          <p className="text-[#454B46] text-base sm:text-lg">
+          <p className="text-[#35131D] text-base sm:text-lg">
             Built on quality products, wide supermarket variety, and friendly neighbourhood service for every family in Pavoorchatram.
           </p>
         </motion.div>
 
-        {/* 6 White Spotlight Cards Grid */}
+        {/* 6 Cream Spotlight Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {benefits.map((benefit, idx) => {
             const Icon = benefit.icon;
@@ -99,27 +99,27 @@ const WhyChooseUsSection = () => {
               >
                 <GlowCard
                   customSize
-                  glowColor={idx % 2 === 0 ? 'green' : 'orange'}
+                  glowColor={idx % 2 === 0 ? 'gold' : 'wine'}
                   className="p-7 h-full group"
                 >
                   <div className="flex flex-col justify-between h-full">
                     <div>
-                      <div className="w-13 h-13 rounded-2xl bg-[#EDF4EC] text-[#173F35] flex items-center justify-center mb-5 group-hover:bg-[#173F35] group-hover:text-white transition-all duration-300 shadow-sm">
+                      <div className="w-13 h-13 rounded-2xl bg-[#F3E4CC] text-[#50091D] border border-[#D7A64D]/45 flex items-center justify-center mb-5 group-hover:bg-[#50091D] group-hover:text-[#F3D58A] transition-all duration-300 shadow-sm">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#E56A22]">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#800F32]">
                         {benefit.subtitle}
                       </span>
-                      <h3 className="text-xl font-black text-[#173F35] tracking-tight mt-1 mb-2.5 group-hover:text-[#2E7658] transition-colors">
+                      <h3 className="text-xl font-black text-[#50091D] tracking-tight mt-1 mb-2.5 group-hover:text-[#800F32] transition-colors">
                         {benefit.title}
                       </h3>
-                      <p className="text-[#454B46] text-sm leading-relaxed">
+                      <p className="text-[#35131D] text-sm leading-relaxed">
                         {benefit.description}
                       </p>
                     </div>
 
-                    <div className="pt-5 mt-5 border-t border-[#173F35]/10 flex items-center gap-2 text-xs font-bold text-[#173F35]">
-                      <CheckCircle2 className="w-4 h-4 text-[#2E7658]" />
+                    <div className="pt-5 mt-5 border-t border-[#E6A832]/40 flex items-center gap-2 text-xs font-bold text-[#50091D]">
+                      <CheckCircle2 className="w-4 h-4 gold-icon-glow" />
                       <span>AB Super Market Pavoorchatram</span>
                     </div>
                   </div>

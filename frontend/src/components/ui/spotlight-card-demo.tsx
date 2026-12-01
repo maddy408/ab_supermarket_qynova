@@ -3,15 +3,15 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 
 export function Default() {
   return (
-    <div className="w-full min-h-[24rem] bg-[#F7F4EA] p-8 flex flex-wrap items-center justify-center gap-8">
-      <GlowCard glowColor="green" className="p-6 flex items-end">
-        <span className="font-bold text-[#173F35]">Fresh Green Spotlight</span>
+    <div className="w-full min-h-[24rem] bg-[#F3E4CC] p-8 flex flex-wrap items-center justify-center gap-8">
+      <GlowCard variant="cream" glowColor="gold" className="p-6 flex items-end">
+        <span className="font-bold text-[#50091D]">Champagne Gold Spotlight</span>
       </GlowCard>
-      <GlowCard glowColor="orange" className="p-6 flex items-end">
-        <span className="font-bold text-[#173F35]">Warm Orange Spotlight</span>
+      <GlowCard variant="cream" glowColor="wine" className="p-6 flex items-end">
+        <span className="font-bold text-[#50091D]">Wine Red Spotlight</span>
       </GlowCard>
-      <GlowCard glowColor="green" className="p-6 flex items-end">
-        <span className="font-bold text-[#173F35]">AB Super Market White Card</span>
+      <GlowCard variant="burgundy" glowColor="gold" className="p-6 flex items-end">
+        <span className="font-bold text-[#FFF8ED]">AB Super Market Burgundy Card</span>
       </GlowCard>
     </div>
   );

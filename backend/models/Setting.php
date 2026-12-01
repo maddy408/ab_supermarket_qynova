@@ -33,27 +33,4 @@ class Setting {
             'google_maps_url' => $all['google_maps_url'] ?? 'https://maps.google.com/?q=10/717,+Surandai+Road,+Pavoorchatram,+Tamil+Nadu,+India'
         ];
     }
-
-    public function updateBatch(array $settings): bool {
-        $this->db->beginTransaction();
-        try {
-            $stmt = $this->db->prepare(
-                "INSERT INTO website_settings (setting_key, setting_value) 
-                 VALUES (:key, :val) 
-                 ON DUPLICATE KEY UPDATE setting_value = :val2"
-            );
-            foreach ($settings as $key => $val) {
-                $stmt->execute([
-                    ':key'  => $key,
-                    ':val'  => (string)$val,
-                    ':val2' => (string)$val
-                ]);
-            }
-            $this->db->commit();
-            return true;
-        } catch (Exception $e) {
-            $this->db->rollBack();
-            throw $e;
-        }
-    }
 }

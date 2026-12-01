@@ -28,7 +28,7 @@ const TrustStrip = () => {
   ];
 
   return (
-    <section className="bg-[#FFFFFF] border-y border-[#173F35]/10 py-8 relative z-20 shadow-sm">
+    <section className="bg-[#FFFFFF] border-y border-[#D7A64D]/25 py-8 relative z-20 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {highlights.map((item, idx) => {
@@ -41,16 +41,16 @@ const TrustStrip = () => {
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 whileHover={{ y: -3 }}
-                className="flex items-start gap-4 p-4 rounded-2xl hover:bg-[#F7F4EA] transition-colors group"
+                className="flex items-start gap-4 p-4 rounded-2xl hover:bg-[#F3E4CC] transition-colors group"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#EDF4EC] text-[#173F35] flex items-center justify-center shrink-0 group-hover:bg-[#173F35] group-hover:text-white transition-all duration-300 shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-[#F3E4CC] text-[#50091D] border border-[#D7A64D]/45 flex items-center justify-center shrink-0 group-hover:bg-[#50091D] group-hover:text-[#F3D58A] transition-all duration-300 shadow-sm">
                   <Icon className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-[#173F35] tracking-tight group-hover:text-[#E56A22] transition-colors">
+                  <h3 className="font-bold text-base text-[#50091D] tracking-tight group-hover:text-[#800F32] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[#454B46] mt-1 leading-snug">
+                  <p className="text-sm text-[#35131D] mt-1 leading-snug">
                     {item.description}
                   </p>
                 </div>

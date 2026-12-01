@@ -63,7 +63,6 @@ class Database {
                 self::$instance = new PDO($dsn, DB_USER, DB_PASS, $options);
                 self::$instance->exec("SET NAMES " . DB_CHARSET . " COLLATE utf8mb4_unicode_ci");
             } catch (PDOException $e) {
-            } catch (PDOException $e) {
                 // Do not expose database credentials or traces in production
                 error_log("Database Connection Error: " . $e->getMessage());
                 throw new Exception("Database service temporarily unavailable.");

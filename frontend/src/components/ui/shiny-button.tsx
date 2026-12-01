@@ -12,7 +12,7 @@ export interface ShinyButtonProps {
   rel?: string;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
-  variant?: "primary" | "orange";
+  variant?: "primary" | "secondary" | "orange";
 }
 
 export function ShinyButton({
@@ -26,7 +26,7 @@ export function ShinyButton({
   disabled = false,
   variant = "primary",
 }: ShinyButtonProps) {
-  const variantClass = variant === "orange" ? "shiny-cta-orange" : "";
+  const variantClass = variant === "secondary" ? "shiny-cta-secondary" : "";
 
   if (href) {
     return (

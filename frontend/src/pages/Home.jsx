@@ -17,35 +17,29 @@ import DepartmentModal from '../components/DepartmentModal';
 
 const Home = () => {
   const [selectedDepartment, setSelectedDepartment] = useState(null);
-  const [enquirySubject, setEnquirySubject] = useState('');
-
-  const handleEnquireSubject = (subject) => {
-    setEnquirySubject(subject);
-  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F4EA] text-[#454B46] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#35131D] overflow-x-clip">
       <Navbar />
       <main className="flex-grow">
         <Hero />
         <DepartmentsSection onSelectCategory={setSelectedDepartment} />
-        <ComboOffersSection onEnquire={handleEnquireSubject} />
+        <ComboOffersSection />
         <PopularShowcaseSection onSelectCategory={setSelectedDepartment} />
         <AboutSection />
         <WhyChooseUsSection />
         <GallerySection />
         <StoreLocationSection />
         <PaymentOptionsSection />
-        <ContactSection prefilledSubject={enquirySubject} />
+        <ContactSection />
       </main>
       <Footer />
       <FloatingWhatsApp />
 
-      {/* Interactive Category Detail Modal */}
+      {/* Read-Only Category Showcase Modal */}
       <DepartmentModal
         department={selectedDepartment}
         onClose={() => setSelectedDepartment(null)}
-        onEnquire={handleEnquireSubject}
       />
     </div>
   );

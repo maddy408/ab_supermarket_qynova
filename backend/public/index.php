@@ -57,7 +57,7 @@ set_exception_handler(function (Throwable $e) {
     Response::serverError('An internal server error occurred. Please try again later.');
 });
 
-// Routing table
+// Routing table (Public read-only landing page API endpoints only)
 try {
     // 1. Health check
     if ($uri === '/api/health' && $method === 'GET') {
@@ -68,19 +68,13 @@ try {
         ]);
     }
 
-    // 2. Public Contact Enquiry Submission
-    if ($uri === '/api/contact' && $method === 'POST') {
-        require_once __DIR__ . '/../controllers/ContactController.php';
-        (new ContactController())->submit();
-    }
-
-    // 3. Public Website Settings
+    // 2. Public Website Settings
     if ($uri === '/api/settings/public' && $method === 'GET') {
         require_once __DIR__ . '/../controllers/SettingsController.php';
         (new SettingsController())->getPublic();
     }
 
-    // 4. Public Department Categories (from MySQL database)
+    // 3. Public Department Categories (from MySQL database)
     if ($uri === '/api/departments' && $method === 'GET') {
         require_once __DIR__ . '/../controllers/DepartmentController.php';
         (new DepartmentController())->publicIndex();
@@ -89,94 +83,6 @@ try {
     if (preg_match('#^/api/departments/(\d+)$#', $uri, $matches) && $method === 'GET') {
         require_once __DIR__ . '/../controllers/DepartmentController.php';
         (new DepartmentController())->show((int)$matches[1]);
-    }
-
-    // 5. Admin Auth
-    if ($uri === '/api/admin/login' && $method === 'POST') {
-        require_once __DIR__ . '/../controllers/AuthController.php';
-        (new AuthController())->login();
-    }
-
-    if ($uri === '/api/admin/logout' && $method === 'POST') {
-        require_once __DIR__ . '/../controllers/AuthController.php';
-        (new AuthController())->logout();
-    }
-
-    if ($uri === '/api/admin/profile' && $method === 'GET') {
-        require_once __DIR__ . '/../controllers/AuthController.php';
-        (new AuthController())->profile();
-    }
-
-    // 6. Admin Dashboard Statistics
-    if ($uri === '/api/admin/dashboard-stats' && $method === 'GET') {
-        require_once __DIR__ . '/../controllers/AdminEnquiryController.php';
-        (new AdminEnquiryController())->getDashboardStats();
-    }
-
-    // 7. Admin Settings Update
-    if ($uri === '/api/admin/settings' && ($method === 'PUT' || $method === 'POST')) {
-        require_once __DIR__ . '/../controllers/SettingsController.php';
-        (new SettingsController())->update();
-    }
-
-    // 8. Admin Enquiry List
-    if ($uri === '/api/admin/enquiries' && $method === 'GET') {
-        require_once __DIR__ . '/../controllers/AdminEnquiryController.php';
-        (new AdminEnquiryController())->index();
-    }
-
-    // 9. Admin Enquiry Specific Routes
-    if (preg_match('#^/api/admin/enquiries/(\d+)$#', $uri, $matches)) {
-        $id = (int)$matches[1];
-        require_once __DIR__ . '/../controllers/AdminEnquiryController.php';
-        $controller = new AdminEnquiryController();
-
-        if ($method === 'GET') {
-            $controller->show($id);
-        } elseif ($method === 'DELETE') {
-            $controller->delete($id);
-        }
-    }
-
-    if (preg_match('#^/api/admin/enquiries/(\d+)/status$#', $uri, $matches)) {
-        $id = (int)$matches[1];
-        if ($method === 'PATCH' || $method === 'POST') {
-            require_once __DIR__ . '/../controllers/AdminEnquiryController.php';
-            (new AdminEnquiryController())->updateStatus($id);
-        }
-    }
-
-    if (preg_match('#^/api/admin/enquiries/(\d+)/notes$#', $uri, $matches)) {
-        $id = (int)$matches[1];
-        if ($method === 'PATCH' || $method === 'POST') {
-            require_once __DIR__ . '/../controllers/AdminEnquiryController.php';
-            (new AdminEnquiryController())->updateNotes($id);
-        }
-    }
-
-    // 10. Admin Department Management
-    if ($uri === '/api/admin/departments' && $method === 'GET') {
-        require_once __DIR__ . '/../controllers/DepartmentController.php';
-        (new DepartmentController())->adminIndex();
-    }
-
-    if ($uri === '/api/admin/departments' && $method === 'POST') {
-        require_once __DIR__ . '/../controllers/DepartmentController.php';
-        (new DepartmentController())->create();
-    }
-
-    if (preg_match('#^/api/admin/departments/(\d+)$#', $uri, $matches)) {
-        $id = (int)$matches[1];
-        require_once __DIR__ . '/../controllers/DepartmentController.php';
-        $controller = new DepartmentController();
-
-        if ($method === 'GET') {
-            $controller->show($id);
-        } elseif ($method === 'PUT' || $method === 'POST') {
-            $controller->update($id);
-        } elseif ($method === 'DELETE') {
-            $controller->delete($id);
-        }
     }
 
     // Default 404 for unmatched routes
