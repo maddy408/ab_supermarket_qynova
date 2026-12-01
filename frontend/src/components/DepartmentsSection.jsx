@@ -1,7 +1,7 @@
 // frontend/src/components/DepartmentsSection.jsx
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, ArrowRight, Store, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Sparkles, ArrowRight, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
 import { departmentsData as fallbackDepartments } from '../data/departmentsData';
 import { fetchDepartments } from '../services/api';
 import { GlowCard } from '@/components/ui/spotlight-card';
@@ -203,12 +203,8 @@ const DepartmentsSection = ({ onSelectCategory }) => {
                         </p>
                       </div>
 
-                      <div className="pt-3 mt-3 border-t border-[#E6A832]/45 flex flex-col items-center justify-center gap-2 text-center">
-                        <span className="inline-flex items-center justify-center gap-1 text-xs font-bold text-[#000000]">
-                          <Store className="w-3.5 h-3.5 gold-icon-glow" />
-                          <span>In-Store</span>
-                        </span>
-                        <span className="inline-flex items-center justify-center gap-1 px-4 py-1.5 rounded-full text-xs font-extrabold text-[#000000] bg-[#FFF8ED] border border-[#E6A832]/70 group-hover:bg-gradient-to-r group-hover:from-[#FCE79B] group-hover:to-[#E6A832] group-hover:shadow-[0_4px_14px_rgba(230,168,50,0.45)] transition-all duration-300">
+                      <div className="pt-3 mt-3 border-t border-[#E6A832]/45 flex items-center justify-center text-center">
+                        <span className="gold-btn-shine inline-flex items-center justify-center gap-1.5 px-5 py-1.5 rounded-full text-xs font-extrabold text-[#000000]">
                           <span>View</span>
                           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
