@@ -11,7 +11,7 @@ import {
   Store,
   Sparkles,
 } from 'lucide-react';
-import { GlowCard } from '@/components/ui/spotlight-card';
+import { GlareCard } from '@/components/ui/glare-card';
 
 const benefits = [
   {
@@ -83,7 +83,7 @@ const WhyChooseUsSection = () => {
           </p>
         </motion.div>
 
-        {/* 6 Cream Spotlight Cards Grid */}
+        {/* 6 GlareCard 3D Spotlight Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {benefits.map((benefit, idx) => {
             const Icon = benefit.icon;
@@ -94,36 +94,31 @@ const WhyChooseUsSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: (idx % 3) * 0.08 }}
-                whileHover={{ y: -6 }}
                 className="h-full"
               >
-                <GlowCard
-                  customSize
-                  glowColor={idx % 2 === 0 ? 'gold' : 'wine'}
-                  className="p-7 h-full group"
-                >
+                <GlareCard className="p-7 h-full group">
                   <div className="flex flex-col justify-between h-full">
                     <div>
-                      <div className="w-13 h-13 rounded-2xl bg-[#F3E4CC] text-[#50091D] border border-[#D7A64D]/45 flex items-center justify-center mb-5 group-hover:bg-[#50091D] group-hover:text-[#F3D58A] transition-all duration-300 shadow-sm">
+                      <div className="w-13 h-13 rounded-2xl gold-btn-shine text-[#50091D] flex items-center justify-center mb-5 shadow-md group-hover:scale-105 transition-transform duration-300">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#800F32]">
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#FCE694]">
                         {benefit.subtitle}
                       </span>
-                      <h3 className="text-xl font-black text-[#50091D] tracking-tight mt-1 mb-2.5 group-hover:text-[#800F32] transition-colors">
+                      <h3 className="text-xl font-black text-white tracking-tight mt-1 mb-2.5 group-hover:text-[#FCE694] transition-colors">
                         {benefit.title}
                       </h3>
-                      <p className="text-[#35131D] text-sm leading-relaxed">
+                      <p className="text-white/85 text-sm leading-relaxed font-medium">
                         {benefit.description}
                       </p>
                     </div>
 
-                    <div className="pt-5 mt-5 border-t border-[#E6A832]/40 flex items-center gap-2 text-xs font-bold text-[#50091D]">
-                      <CheckCircle2 className="w-4 h-4 gold-icon-glow" />
+                    <div className="pt-5 mt-5 border-t border-[#D7A64D]/40 flex items-center gap-2 text-xs font-bold text-[#FCE694]">
+                      <CheckCircle2 className="w-4 h-4 text-[#FCE694]" />
                       <span>AB Super Market Pavoorchatram</span>
                     </div>
                   </div>
-                </GlowCard>
+                </GlareCard>
               </motion.div>
             );
           })}

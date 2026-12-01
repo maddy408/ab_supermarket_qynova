@@ -16,69 +16,69 @@ const PaymentOptionsSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55 }}
-          className="bg-[#FFF8ED]/70 rounded-3xl p-8 lg:p-12 border border-[#D7A64D]/50 shadow-sm"
+          className="relative overflow-hidden bg-gradient-to-br from-[#50091D] via-[#660C25] to-[#800F32] rounded-3xl p-8 lg:p-12 border-2 border-[#D7A64D]/70 shadow-[0_20px_50px_rgba(80,9,29,0.22)]"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             
-            <div className="lg:col-span-5 space-y-3">
-              <span className="gold-badge-shine inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+            <div className="lg:col-span-5 space-y-4">
+              <span className="gold-badge-shine inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-md">
                 Billing Convenience
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#50091D] tracking-tight">
-                Convenient Payment Options
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight">
+                Convenient <span className="text-[#FCE694]">Payment Options</span>
               </h2>
-              <p className="text-[#35131D] text-sm leading-relaxed">
+              <p className="text-white/90 text-sm sm:text-base leading-relaxed font-medium">
                 Enjoy flexible payment methods at our checkout counters. We welcome direct UPI, Google Pay, and Cash for a fast and frictionless shopping experience.
               </p>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
               
               {/* Google Pay */}
-              <GlowCard customSize glowColor="gold" className="p-5 h-full rounded-2xl">
+              <GlowCard customSize glowColor="gold" className="p-6 h-full rounded-2xl bg-white border-2 border-[#D7A64D]/60 shadow-[0_12px_30px_rgba(0,0,0,0.18)] hover:-translate-y-1.5 hover:border-[#FCE694] hover:shadow-[0_18px_36px_rgba(230,168,50,0.35)] transition-all duration-300">
                 <div className="flex flex-col justify-between h-full">
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-[#F3E4CC] text-[#50091D] border border-[#D7A64D]/45 flex items-center justify-center font-black text-sm mb-3">
-                      <Smartphone className="w-5 h-5" />
+                    <div className="w-12 h-12 rounded-2xl gold-btn-shine text-[#50091D] flex items-center justify-center font-black mb-4 shadow-md">
+                      <Smartphone className="w-6 h-6" />
                     </div>
-                    <h3 className="font-black text-[#50091D] text-base">Google Pay</h3>
-                    <p className="text-xs text-[#35131D] mt-1">Official linked mobile</p>
+                    <h3 className="font-black text-[#50091D] text-lg">Google Pay</h3>
+                    <p className="text-xs font-semibold text-[#50091D]/75 mt-1">Official linked mobile</p>
                   </div>
-                  <div className="pt-3 mt-3 border-t border-[#D7A64D]/35 text-xs font-bold text-[#800F32]">
+                  <div className="pt-3.5 mt-4 border-t border-[#D7A64D]/40 text-xs font-extrabold text-[#800F32]">
                     {settings.phone}
                   </div>
                 </div>
               </GlowCard>
 
               {/* UPI */}
-              <GlowCard customSize glowColor="wine" className="p-5 h-full rounded-2xl">
+              <GlowCard customSize glowColor="wine" className="p-6 h-full rounded-2xl bg-white border-2 border-[#D7A64D]/60 shadow-[0_12px_30px_rgba(0,0,0,0.18)] hover:-translate-y-1.5 hover:border-[#FCE694] hover:shadow-[0_18px_36px_rgba(230,168,50,0.35)] transition-all duration-300">
                 <div className="flex flex-col justify-between h-full">
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-[#800F32]/12 text-[#800F32] border border-[#D7A64D]/45 flex items-center justify-center font-black text-sm mb-3">
-                      <CreditCard className="w-5 h-5" />
+                    <div className="w-12 h-12 rounded-2xl bg-[#50091D] text-[#FCE694] border border-[#D7A64D]/50 flex items-center justify-center font-black mb-4 shadow-md">
+                      <CreditCard className="w-6 h-6" />
                     </div>
-                    <h3 className="font-black text-[#50091D] text-base">All UPI Apps</h3>
-                    <p className="text-xs text-[#35131D] mt-1">Instant digital scan &amp; pay</p>
+                    <h3 className="font-black text-[#50091D] text-lg">All UPI Apps</h3>
+                    <p className="text-xs font-semibold text-[#50091D]/75 mt-1">Instant digital scan &amp; pay</p>
                   </div>
-                  <div className="pt-3 mt-3 border-t border-[#D7A64D]/35 text-xs font-semibold text-[#800F32] flex items-center gap-1">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#D7A64D]" />
+                  <div className="pt-3.5 mt-4 border-t border-[#D7A64D]/40 text-xs font-extrabold text-[#800F32] flex items-center gap-1.5">
+                    <CheckCircle className="w-4 h-4 text-[#D7A64D]" />
                     <span>At all checkout desks</span>
                   </div>
                 </div>
               </GlowCard>
 
               {/* Cash */}
-              <GlowCard customSize glowColor="gold" className="p-5 h-full rounded-2xl">
+              <GlowCard customSize glowColor="gold" className="p-6 h-full rounded-2xl bg-white border-2 border-[#D7A64D]/60 shadow-[0_12px_30px_rgba(0,0,0,0.18)] hover:-translate-y-1.5 hover:border-[#FCE694] hover:shadow-[0_18px_36px_rgba(230,168,50,0.35)] transition-all duration-300">
                 <div className="flex flex-col justify-between h-full">
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-[#F3E4CC] text-[#50091D] border border-[#D7A64D]/45 flex items-center justify-center font-black text-sm mb-3">
-                      <Banknote className="w-5 h-5" />
+                    <div className="w-12 h-12 rounded-2xl gold-btn-shine text-[#50091D] flex items-center justify-center font-black mb-4 shadow-md">
+                      <Banknote className="w-6 h-6" />
                     </div>
-                    <h3 className="font-black text-[#50091D] text-base">Cash</h3>
-                    <p className="text-xs text-[#35131D] mt-1">Traditional currency</p>
+                    <h3 className="font-black text-[#50091D] text-lg">Cash</h3>
+                    <p className="text-xs font-semibold text-[#50091D]/75 mt-1">Traditional currency</p>
                   </div>
-                  <div className="pt-3 mt-3 border-t border-[#D7A64D]/35 text-xs font-semibold text-[#35131D] flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#800F32]" />
+                  <div className="pt-3.5 mt-4 border-t border-[#D7A64D]/40 text-xs font-extrabold text-[#50091D] flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-[#800F32]" />
                     <span>Immediate printed receipt</span>
                   </div>
                 </div>

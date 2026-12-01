@@ -176,7 +176,7 @@ const Hero = () => {
               </div>
 
               {/* Subtle Floating Product Basket Strip */}
-              <div className="hidden sm:grid grid-cols-4 gap-2.5 mt-3.5 px-1">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3.5 px-1">
                 {[
                   { src: '/assets/images/departments/atta-rice-dal.jpg', label: 'Atta & Rice' },
                   { src: '/assets/images/departments/cooking-oils-ghee.jpg', label: 'Oils & Ghee' },
