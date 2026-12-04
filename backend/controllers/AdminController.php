@@ -39,7 +39,22 @@ class AdminController {
         $validEmail = getenv('AB_ADMIN_EMAIL') ?: 'admin@absupermarket.com';
         $validPassword = getenv('AB_ADMIN_PASSWORD') ?: 'admin123';
 
-        if (strcasecmp($email, $validEmail) !== 0 || $password !== $validPassword) {
+        $isValidPass = false;
+        try {
+            $db = Database::getConnection();
+            $stmt = $db->prepare("SELECT setting_value FROM website_settings WHERE setting_key = 'admin_password_hash'");
+            $stmt->execute();
+            $hashRow = $stmt->fetch();
+            if ($hashRow && !empty($hashRow['setting_value'])) {
+                $isValidPass = password_verify($password, $hashRow['setting_value']);
+            } else {
+                $isValidPass = ($password === $validPassword);
+            }
+        } catch (Exception $e) {
+            $isValidPass = ($password === $validPassword);
+        }
+
+        if (strcasecmp($email, $validEmail) !== 0 || !$isValidPass) {
             Response::error('Invalid email or password.', 401);
         }
 
@@ -54,6 +69,26 @@ class AdminController {
             'token' => "$payloadB64.$sig",
             'email' => $validEmail,
         ]);
+    }
+
+    public function changePassword(): void {
+        $input = json_decode(file_get_contents('php://input'), true) ?? [];
+        $newPassword = (string)($input['new_password'] ?? '');
+        if (strlen($newPassword) < 6) {
+            Response::error('New password must be at least 6 characters.', 400);
+        }
+        try {
+            $db = Database::getConnection();
+            $hash = password_hash($newPassword, PASSWORD_DEFAULT);
+            $stmt = $db->prepare(
+                "INSERT INTO website_settings (setting_key, setting_value) VALUES ('admin_password_hash', ?)
+                 ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)"
+            );
+            $stmt->execute([$hash]);
+            Response::success('Password updated successfully.');
+        } catch (Exception $e) {
+            Response::serverError('Unable to update password.');
+        }
     }
 
     public function uploadImage(): void {

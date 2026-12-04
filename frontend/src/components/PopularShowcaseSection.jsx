@@ -57,7 +57,7 @@ const PopularShowcaseSection = ({ onSelectCategory }) => {
               <Sparkles className="w-3.5 h-3.5 text-[#FFF9DC]" />
               <span>POPULAR AISLES</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B1A4A] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#000000] tracking-tight">
               Shopper Favourites Across the Store
             </h2>
             <p className="text-sm sm:text-base text-[#000000] max-w-2xl">
@@ -109,7 +109,7 @@ const PopularShowcaseSection = ({ onSelectCategory }) => {
                     </span>
                   </div>
                   <div className="p-3.5 flex items-center justify-between gap-2">
-                    <h3 className="text-xs sm:text-sm font-black text-[#0B1A4A] group-hover:text-[#0E225C] transition-colors line-clamp-1">
+                    <h3 className="text-xs sm:text-sm font-black text-[#000000] group-hover:text-[#000000] transition-colors line-clamp-1">
                       {dept.name}
                     </h3>
                     <ArrowRight className="w-3.5 h-3.5 gold-icon-glow shrink-0 group-hover:translate-x-0.5 transition-transform" />

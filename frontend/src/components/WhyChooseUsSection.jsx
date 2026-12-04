@@ -75,7 +75,7 @@ const WhyChooseUsSection = () => {
             <Sparkles className="w-3.5 h-3.5 text-[#FFF9DC]" />
             <span>THE AB SUPER MARKET ADVANTAGE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1A4A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#000000] tracking-tight">
             Why Choose AB Super Market
           </h2>
           <p className="text-[#000000] text-base sm:text-lg">

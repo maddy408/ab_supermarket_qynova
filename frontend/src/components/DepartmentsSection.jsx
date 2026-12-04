@@ -108,7 +108,7 @@ const DepartmentsSection = ({ onSelectCategory }) => {
             <span>SUPERMARKET DEPARTMENTS</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1A4A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#000000] tracking-tight">
             Explore Our Departments
           </h2>
 

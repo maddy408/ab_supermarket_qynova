@@ -31,8 +31,15 @@ class Setting {
             'email'           => $all['email'] ?? 'absupermarket2011@gmail.com',
             'category'        => $all['category'] ?? 'Supermarket / Hypermarket / Grocery and Household Retail',
             'opening_hours'   => $all['opening_hours'] ?? 'Monday - Sunday: 7:00 AM - 10:00 PM',
-            'google_maps_url' => $all['google_maps_url'] ?? 'https://maps.google.com/?q=10/717,+Surandai+Road,+Pavoorchatram,+627808,+Tamil+Nadu,+India',
+            'google_maps_url' => $all['google_maps_url'] ?? 'https://maps.google.com/?q=8.916881,77.381744',
+            'latitude'        => $all['latitude'] ?? '8.916881',
+            'longitude'       => $all['longitude'] ?? '77.381744',
+            'weekly_holiday'  => $all['weekly_holiday'] ?? 'None (Open all 7 days)',
+            'facebook_url'    => $all['facebook_url'] ?? '',
+            'instagram_url'   => $all['instagram_url'] ?? '',
+            'youtube_url'     => $all['youtube_url'] ?? '',
             'hero_image'      => $all['hero_image'] ?? '/hero-cart.jpg',
+            'updated_at'      => $all['updated_at'] ?? date('Y-m-d H:i:s'),
         ];
     }
 
@@ -40,8 +47,12 @@ class Setting {
         $allowedKeys = [
             'business_name', 'owner_name', 'address', 'phone',
             'owner_phone', 'whatsapp', 'email', 'category',
-            'opening_hours', 'google_maps_url', 'hero_image'
+            'opening_hours', 'google_maps_url', 'latitude', 'longitude',
+            'weekly_holiday', 'facebook_url', 'instagram_url', 'youtube_url',
+            'hero_image'
         ];
+        $data['updated_at'] = date('Y-m-d H:i:s');
+        $allowedKeys[] = 'updated_at';
         $stmt = $this->db->prepare(
             "INSERT INTO website_settings (setting_key, setting_value) VALUES (?, ?)
              ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)"

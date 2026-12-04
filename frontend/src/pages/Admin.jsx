@@ -17,6 +17,7 @@ import {
 import { useSettings } from '../context/SettingsContext';
 import {
   adminLogin,
+  adminChangePassword,
   adminUpdateSettings,
   adminUploadImage,
   fetchGallery,
@@ -42,6 +43,10 @@ const Admin = () => {
   // Store Settings Form
   const [form, setForm] = useState({ ...settings });
   const [savingSettings, setSavingSettings] = useState(false);
+
+  // Change Password
+  const [newPassword, setNewPassword] = useState('');
+  const [changingPass, setChangingPass] = useState(false);
 
   // Gallery State
   const [gallery, setGallery] = useState([]);
@@ -72,7 +77,8 @@ const Admin = () => {
   const loadGallery = async () => {
     try {
       const res = await fetchGallery();
-      if (res?.data) setGallery(res.data);
+      const list = Array.isArray(res?.data) ? res.data : [];
+      setGallery(list);
     } catch {
       // ignore if backend offline
     }
@@ -81,7 +87,12 @@ const Admin = () => {
   const loadDepartments = async () => {
     try {
       const res = await fetchDepartments('ALL');
-      if (res?.data) setDepartments(res.data);
+      const list = Array.isArray(res?.data)
+        ? res.data
+        : Array.isArray(res?.data?.departments)
+        ? res.data.departments
+        : [];
+      setDepartments(list);
     } catch {
       // ignore if backend offline
     }
@@ -115,7 +126,7 @@ const Admin = () => {
     try {
       await adminUpdateSettings(form);
       await refreshSettings();
-      showStatus('success', 'Store details & location saved to database!');
+      showStatus('success', 'Store details & location saved!');
     } catch (err) {
       showStatus('error', err?.response?.data?.message || 'Failed to save settings.');
     } finally {
@@ -152,7 +163,7 @@ const Admin = () => {
         await adminAddGalleryImage(galleryTitle || file.name.replace(/\.[^/.]+$/, ''), url);
         setGalleryTitle('');
         await loadGallery();
-        showStatus('success', 'Gallery image added to database!');
+        showStatus('success', 'Gallery image added!');
       }
     } catch {
       showStatus('error', 'Failed to upload gallery image.');
@@ -194,7 +205,7 @@ const Admin = () => {
       await adminCreateDepartment(newDept);
       setNewDept({ name: '', category_group: 'Groceries', description: '', image_url: '' });
       await loadDepartments();
-      showStatus('success', 'Department added to database!');
+      showStatus('success', 'Department added!');
     } catch {
       showStatus('error', 'Failed to create department.');
     }
@@ -347,6 +358,14 @@ const Admin = () => {
           >
             <Layers className="w-4 h-4" /> Departments ({departments.length})
           </button>
+          <button
+            onClick={() => setActiveTab('password')}
+            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold cursor-pointer transition-all ${
+              activeTab === 'password' ? 'bg-[#0B1A4A] text-[#FCE694]' : 'bg-white text-[#0B1A4A] border border-[#D7A64D]/40'
+            }`}
+          >
+            <Lock className="w-4 h-4" /> Change Password
+          </button>
         </div>
 
         {/* Tab 1: Store Details & Location */}
@@ -435,13 +454,67 @@ const Admin = () => {
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
                 />
               </div>
+              <div>
+                <label className="block text-xs font-bold uppercase text-[#0B1A4A] mb-1">Latitude</label>
+                <input
+                  type="text"
+                  value={form.latitude || ''}
+                  onChange={(e) => setForm({ ...form, latitude: e.target.value })}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase text-[#0B1A4A] mb-1">Longitude</label>
+                <input
+                  type="text"
+                  value={form.longitude || ''}
+                  onChange={(e) => setForm({ ...form, longitude: e.target.value })}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase text-[#0B1A4A] mb-1">Weekly Holiday</label>
+                <input
+                  type="text"
+                  value={form.weekly_holiday || ''}
+                  onChange={(e) => setForm({ ...form, weekly_holiday: e.target.value })}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase text-[#0B1A4A] mb-1">Facebook URL (Optional)</label>
+                <input
+                  type="text"
+                  value={form.facebook_url || ''}
+                  onChange={(e) => setForm({ ...form, facebook_url: e.target.value })}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase text-[#0B1A4A] mb-1">Instagram URL (Optional)</label>
+                <input
+                  type="text"
+                  value={form.instagram_url || ''}
+                  onChange={(e) => setForm({ ...form, instagram_url: e.target.value })}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-bold uppercase text-[#0B1A4A] mb-1">Live Map Preview ({form.latitude || '8.916881'}, {form.longitude || '77.381744'})</label>
+                <iframe
+                  title="Map Preview"
+                  src={`https://maps.google.com/maps?q=${form.latitude || '8.916881'},${form.longitude || '77.381744'}&t=&z=17&ie=UTF8&iwloc=&output=embed`}
+                  className="w-full h-56 rounded-xl border border-slate-300"
+                  loading="lazy"
+                />
+              </div>
             </div>
             <button
               type="submit"
               disabled={savingSettings}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl gold-btn-shine text-[#0B1A4A] font-black text-sm cursor-pointer shadow-md"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl gold-btn-shine text-[#0B1A4A] font-black text-sm cursor-pointer shadow-md"
             >
-              <Save className="w-4 h-4" /> {savingSettings ? 'Saving...' : 'Save Changes to Database'}
+              <Save className="w-4 h-4" /> {savingSettings ? 'Saving...' : 'Save Changes'}
             </button>
           </form>
         )}
@@ -574,6 +647,46 @@ const Admin = () => {
               ))}
             </div>
           </div>
+        )}
+
+        {/* Tab 4: Change Password */}
+        {activeTab === 'password' && (
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setChangingPass(true);
+              try {
+                await adminChangePassword(newPassword);
+                setNewPassword('');
+                showStatus('success', 'Admin password updated successfully!');
+              } catch (err) {
+                showStatus('error', err?.response?.data?.message || 'Failed to update password.');
+              } finally {
+                setChangingPass(false);
+              }
+            }}
+            className="bg-white rounded-2xl p-6 sm:p-8 border border-[#D7A64D]/40 shadow-sm max-w-md space-y-4"
+          >
+            <h2 className="text-xl font-black text-[#0B1A4A]">Change Admin Password</h2>
+            <div>
+              <label className="block text-xs font-bold uppercase text-[#0B1A4A] mb-1">New Password (min 6 chars)</label>
+              <input
+                type="password"
+                minLength={6}
+                required
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={changingPass}
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0B1A4A] text-[#FCE694] font-bold text-sm cursor-pointer"
+            >
+              <Save className="w-4 h-4" /> {changingPass ? 'Updating...' : 'Update Password'}
+            </button>
+          </form>
         )}
       </main>
     </div>

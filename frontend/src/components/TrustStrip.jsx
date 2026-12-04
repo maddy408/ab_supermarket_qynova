@@ -47,7 +47,7 @@ const TrustStrip = () => {
                   <Icon className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-[#0B1A4A] tracking-tight group-hover:text-[#0E225C] transition-colors">
+                  <h3 className="font-bold text-base text-[#000000] tracking-tight group-hover:text-[#000000] transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-sm text-[#000000] mt-1 leading-snug">

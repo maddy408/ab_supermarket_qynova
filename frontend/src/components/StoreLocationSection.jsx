@@ -9,9 +9,9 @@ import BrandLogo from './BrandLogo';
 const StoreLocationSection = () => {
   const { settings } = useSettings();
 
-  const encodedAddress = encodeURIComponent(settings.address);
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}`;
-  const embedMapUrl = `https://maps.google.com/maps?q=${encodedAddress}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+  const storeCoords = `${settings.latitude || '8.916881'},${settings.longitude || '77.381744'}`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${storeCoords}`;
+  const embedMapUrl = `https://maps.google.com/maps?q=${storeCoords}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <section id="location" className="py-20 lg:py-28 bg-[#FFFFFF] relative">
@@ -29,7 +29,7 @@ const StoreLocationSection = () => {
             <Store className="w-3.5 h-3.5 text-[#FFF9DC]" />
             <span>STORE LOCATION &amp; DIRECTIONS</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1A4A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#000000] tracking-tight">
             Visit AB Super Market
           </h2>
           <p className="text-[#000000] text-base sm:text-lg">
@@ -52,7 +52,7 @@ const StoreLocationSection = () => {
               <div className="flex items-center gap-3">
                 <BrandLogo size="lg" />
                 <div>
-                  <h3 className="text-2xl font-black text-[#0B1A4A] tracking-tight">
+                  <h3 className="text-2xl font-black text-[#000000] tracking-tight">
                     {settings.business_name}
                   </h3>
                   <p className="text-xs text-[#0E225C] font-bold uppercase tracking-wider">

@@ -101,7 +101,7 @@ const GallerySection = () => {
             <Sparkles className="w-3.5 h-3.5 text-[#FFF9DC]" />
             <span>STORE TOUR &amp; ATMOSPHERE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1A4A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#000000] tracking-tight">
             Take a Visual Tour of AB Super Market
           </h2>
           <p className="text-[#000000] text-base sm:text-lg">
@@ -202,7 +202,7 @@ const GallerySection = () => {
                   <span className="text-xs uppercase font-extrabold tracking-widest text-[#0E225C]">
                     {galleryItems[activeImageIndex].category} • {activeImageIndex + 1} of {galleryItems.length}
                   </span>
-                  <h3 className="text-xl font-bold mt-1 text-[#0B1A4A]">
+                  <h3 className="text-xl font-bold mt-1 text-[#000000]">
                     {galleryItems[activeImageIndex].title}
                   </h3>
                   <p className="text-sm text-[#000000] mt-1 max-w-xl">

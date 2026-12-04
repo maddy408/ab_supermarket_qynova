@@ -12,8 +12,15 @@ const defaultSettings = {
   email: 'absupermarket2011@gmail.com',
   category: 'Supermarket / Hypermarket / Grocery and Household Retail',
   opening_hours: 'Monday - Sunday: 7:00 AM - 10:00 PM',
-  google_maps_url: 'https://maps.google.com/?q=10/717,+Surandai+Road,+Pavoorchatram,+627808,+Tamil+Nadu,+India',
+  google_maps_url: 'https://maps.google.com/?q=8.916881,77.381744',
+  latitude: '8.916881',
+  longitude: '77.381744',
+  weekly_holiday: 'None (Open all 7 days)',
+  facebook_url: '',
+  instagram_url: '',
+  youtube_url: '',
   hero_image: '/hero-cart.jpg',
+  updated_at: '',
 };
 
 const SettingsContext = createContext({

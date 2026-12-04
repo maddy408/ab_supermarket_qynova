@@ -10,8 +10,8 @@ const ContactSection = () => {
   const cleanPhone = settings.phone ? settings.phone.replace(/[^0-9+]/g, '') : '+919791914224';
   const cleanOwnerPhone = settings.owner_phone ? settings.owner_phone.replace(/[^0-9+]/g, '') : '+919486285457';
   const cleanWhatsapp = settings.whatsapp ? settings.whatsapp.replace(/[^0-9]/g, '') : '919791914224';
-  const encodedAddress = encodeURIComponent(settings.address);
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}`;
+  const storeCoords = `${settings.latitude || '8.916881'},${settings.longitude || '77.381744'}`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${storeCoords}`;
 
   return (
     <section id="contact" className="py-20 lg:py-28 bg-[#FFFFFF] text-[#000000] relative overflow-hidden">
@@ -32,7 +32,7 @@ const ContactSection = () => {
             <Sparkles className="w-3.5 h-3.5 text-[#FFF9DC]" />
             <span>CONTACT OUR STORE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1A4A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#000000] tracking-tight">
             We'd Love to Welcome You!
           </h2>
           <p className="text-[#000000] text-base sm:text-lg">
@@ -45,10 +45,10 @@ const ContactSection = () => {
           {/* Left Column - Direct Contact Cards */}
           <div className="lg:col-span-6 space-y-6 flex flex-col">
             <div className="space-y-3">
-              <span className="text-xs uppercase tracking-widest font-extrabold text-[#0E225C]">
+              <span className="text-xs uppercase tracking-widest font-extrabold text-[#000000]">
                 DIRECT STORE CONNECT
               </span>
-              <h3 className="text-3xl font-black text-[#0B1A4A] tracking-tight">
+              <h3 className="text-3xl font-black text-[#000000] tracking-tight">
                 {settings.business_name}
               </h3>
               <p className="text-[#000000] text-sm leading-relaxed">
@@ -132,7 +132,7 @@ const ContactSection = () => {
                 <span className="text-xs font-bold uppercase tracking-wider text-[#0E225C]">
                   Visit Our Store
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0B1A4A] mt-1">
+                <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#000000] mt-1">
                   Pavoorchatram Store Details
                 </h3>
                 <p className="text-xs sm:text-sm text-[#000000] mt-1">

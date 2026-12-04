@@ -63,7 +63,7 @@ const AboutSection = () => {
               <span>ABOUT AB SUPER MARKET</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1A4A] tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#000000] tracking-tight leading-tight">
               Your Neighbourhood Shopping Destination
             </h2>
 

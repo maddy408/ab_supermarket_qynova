@@ -1,5 +1,6 @@
 // frontend/src/components/Footer.jsx
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Phone, Mail, MessageSquare, MapPin } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 import BrandLogo from './BrandLogo';
@@ -161,7 +162,12 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#BFAE9D]">
           <p>© {CURRENT_YEAR} {settings.business_name}. All rights reserved.</p>
-          <span>Pavoorchatram, Tamil Nadu</span>
+          <div className="flex items-center gap-4">
+            <span>Pavoorchatram, Tamil Nadu</span>
+            <Link to="/admin" className="text-[#FCE694]/80 hover:text-[#FCE694] underline transition-colors">
+              Admin Login
+            </Link>
+          </div>
         </div>
 
       </div>

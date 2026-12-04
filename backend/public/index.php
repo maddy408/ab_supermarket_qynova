@@ -107,6 +107,10 @@ try {
             (new SettingsController())->update();
         }
 
+        if ($uri === '/api/admin/change-password' && $method === 'POST') {
+            (new AdminController())->changePassword();
+        }
+
         if ($uri === '/api/admin/upload' && $method === 'POST') {
             (new AdminController())->uploadImage();
         }

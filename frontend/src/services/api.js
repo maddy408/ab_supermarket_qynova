@@ -42,6 +42,11 @@ export const adminLogin = async (email, password) => {
   return response.data;
 };
 
+export const adminChangePassword = async (new_password) => {
+  const response = await api.post('/admin/change-password', { new_password }, { headers: authHeaders() });
+  return response.data;
+};
+
 export const adminUpdateSettings = async (data) => {
   const response = await api.put('/admin/settings', data, { headers: authHeaders() });
   return response.data;

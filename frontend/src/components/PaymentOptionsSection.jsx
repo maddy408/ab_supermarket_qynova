@@ -41,10 +41,10 @@ const PaymentOptionsSection = () => {
                     <div className="w-12 h-12 rounded-2xl gold-btn-shine text-[#0B1A4A] flex items-center justify-center font-black mb-4 shadow-md">
                       <Smartphone className="w-6 h-6" />
                     </div>
-                    <h3 className="font-black text-[#0B1A4A] text-lg">Google Pay</h3>
+                    <h3 className="font-black text-[#000000] text-lg">Google Pay</h3>
                     <p className="text-xs font-semibold text-[#0B1A4A]/75 mt-1">Official linked mobile</p>
                   </div>
-                  <div className="pt-3.5 mt-4 border-t border-[#D7A64D]/40 text-xs font-extrabold text-[#0E225C]">
+                  <div className="pt-3.5 mt-4 border-t border-[#D7A64D]/40 text-xs font-extrabold text-[#000000]">
                     {settings.phone}
                   </div>
                 </div>
@@ -57,10 +57,10 @@ const PaymentOptionsSection = () => {
                     <div className="w-12 h-12 rounded-2xl bg-[#0B1A4A] text-[#FCE694] border border-[#D7A64D]/50 flex items-center justify-center font-black mb-4 shadow-md">
                       <CreditCard className="w-6 h-6" />
                     </div>
-                    <h3 className="font-black text-[#0B1A4A] text-lg">All UPI Apps</h3>
+                    <h3 className="font-black text-[#000000] text-lg">All UPI Apps</h3>
                     <p className="text-xs font-semibold text-[#0B1A4A]/75 mt-1">Instant digital scan &amp; pay</p>
                   </div>
-                  <div className="pt-3.5 mt-4 border-t border-[#D7A64D]/40 text-xs font-extrabold text-[#0E225C] flex items-center gap-1.5">
+                  <div className="pt-3.5 mt-4 border-t border-[#D7A64D]/40 text-xs font-extrabold text-[#000000] flex items-center gap-1.5">
                     <CheckCircle className="w-4 h-4 text-[#D7A64D]" />
                     <span>At all checkout desks</span>
                   </div>
@@ -74,7 +74,7 @@ const PaymentOptionsSection = () => {
                     <div className="w-12 h-12 rounded-2xl gold-btn-shine text-[#0B1A4A] flex items-center justify-center font-black mb-4 shadow-md">
                       <Banknote className="w-6 h-6" />
                     </div>
-                    <h3 className="font-black text-[#0B1A4A] text-lg">Cash</h3>
+                    <h3 className="font-black text-[#000000] text-lg">Cash</h3>
                     <p className="text-xs font-semibold text-[#0B1A4A]/75 mt-1">Traditional currency</p>
                   </div>
                   <div className="pt-3.5 mt-4 border-t border-[#D7A64D]/40 text-xs font-extrabold text-[#0B1A4A] flex items-center gap-1.5">
