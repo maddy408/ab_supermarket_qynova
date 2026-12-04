@@ -50,7 +50,7 @@ const DepartmentModal = ({ department, onClose }) => {
 
               <button
                 onClick={onClose}
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#FFF8ED]/95 hover:bg-[#D7A64D] text-[#50091D] hover:text-[#280610] flex items-center justify-center transition-colors shadow-md cursor-pointer"
+                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#FFF8ED]/95 hover:bg-[#D7A64D] text-[#0B1A4A] hover:text-[#280610] flex items-center justify-center transition-colors shadow-md cursor-pointer"
                 aria-label="Close department details"
               >
                 <X className="w-5 h-5" />
@@ -71,9 +71,9 @@ const DepartmentModal = ({ department, onClose }) => {
 
             {/* Body */}
             <div className="p-6 sm:p-8 space-y-5 bg-[#FFF8ED]">
-              <div className="flex items-center justify-between text-xs font-bold text-[#800F32] uppercase tracking-wider">
+              <div className="flex items-center justify-between text-xs font-bold text-[#0E225C] uppercase tracking-wider">
                 <span className="flex items-center gap-1.5">
-                  <Store className="w-4 h-4 text-[#50091D]" />
+                  <Store className="w-4 h-4 text-[#0B1A4A]" />
                   {department.group_name || department.group || 'AB Super Market'}
                 </span>
                 <span className="flex items-center gap-1 text-emerald-700">
@@ -82,13 +82,13 @@ const DepartmentModal = ({ department, onClose }) => {
                 </span>
               </div>
 
-              <p className="text-[#35131D] text-sm sm:text-base leading-relaxed">
+              <p className="text-[#000000] text-sm sm:text-base leading-relaxed">
                 {department.description}
               </p>
 
-              <div className="p-4 rounded-2xl bg-[#F3E4CC] border border-[#D7A64D]/45 text-xs text-[#35131D] space-y-1">
-                <p className="font-bold text-[#50091D] flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-[#800F32]" />
+              <div className="p-4 rounded-2xl bg-[#F3E4CC] border border-[#D7A64D]/45 text-xs text-[#000000] space-y-1">
+                <p className="font-bold text-[#0B1A4A] flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-[#0E225C]" />
                   Visit This Aisle at AB Super Market
                 </p>
                 <p>10/717, Surandai Road, Pavoorchatram, Tamil Nadu, India.</p>
@@ -106,7 +106,7 @@ const DepartmentModal = ({ department, onClose }) => {
                 <a
                   href="#location"
                   onClick={onClose}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-[#50091D] text-[#FFF8ED] border border-[#E6A832] hover:bg-[#800F32] transition-colors text-center"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-[#0B1A4A] text-[#FFF8ED] border border-[#E6A832] hover:bg-[#0E225C] transition-colors text-center"
                 >
                   <MapPin className="w-4 h-4 gold-icon-glow" />
                   <span>Store Directions</span>

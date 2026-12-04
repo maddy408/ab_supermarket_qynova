@@ -2,15 +2,15 @@
 
 @layer base {
   :root {
-    --color-primary-burgundy: #50091D;
-    --color-secondary-wine: #800F32;
+    --color-primary-burgundy: #0B1A4A;
+    --color-secondary-wine: #0E225C;
     --color-dark-wine: #280610;
     --color-accent-gold: #E6A832;
     --color-light-gold: #FCE694;
     --color-deep-gold: #B97410;
     --color-cream: #F3E4CC;
     --color-light-cream: #FFF8ED;
-    --color-text-dark: #35131D;
+    --color-text-dark: #000000;
     --color-text-light: #FFF8ED;
     --color-text-muted: #BFAE9D;
     --color-border-gold: #E6A832;
@@ -27,10 +27,10 @@
 
 /* Custom utility classes */
 .bg-brand-burgundy {
-  background-color: #50091D;
+  background-color: #0B1A4A;
 }
 .bg-brand-wine {
-  background-color: #800F32;
+  background-color: #0E225C;
 }
 .bg-brand-deep-wine {
   background-color: #280610;
@@ -48,10 +48,10 @@
   color: #E6A832;
 }
 .text-brand-burgundy {
-  color: #50091D;
+  color: #0B1A4A;
 }
 .text-brand-dark {
-  color: #35131D;
+  color: #000000;
 }
 .border-brand-gold {
   border-color: #E6A832;
@@ -65,11 +65,11 @@
   background: #FFFFFF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #50091D;
+  background: #0B1A4A;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #800F32;
+  background: #0E225C;
 }
 
 /* Burgundy & Champagne Gold Spotlight Card ([data-glow]) */
@@ -309,13 +309,13 @@
 
   /* Secondary Burgundy Variant */
   .shiny-cta.shiny-cta-secondary {
-    --shiny-cta-bg: #50091D;
-    --shiny-cta-bg-hover: #800F32;
+    --shiny-cta-bg: #0B1A4A;
+    --shiny-cta-bg-hover: #0E225C;
     --shiny-cta-fg: #FFF8ED;
     --shiny-cta-highlight: #E6A832;
     --shiny-cta-highlight-subtle: #FCE694;
     border-color: rgba(230, 168, 50, 0.85);
-    background: linear-gradient(135deg, #50091D, #680B27) padding-box,
+    background: linear-gradient(135deg, #0B1A4A, #680B27) padding-box,
       conic-gradient(
         from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
         transparent,
@@ -324,7 +324,7 @@
         var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
         transparent calc(var(--gradient-percent) * 4)
       ) border-box;
-    box-shadow: 0 8px 22px -6px rgba(80, 9, 29, 0.35), inset 0 0 0 1px rgba(230, 168, 50, 0.35);
+    box-shadow: 0 8px 22px -6px rgba(11,26,74, 0.35), inset 0 0 0 1px rgba(230, 168, 50, 0.35);
   }
 
   .shiny-cta::before,
@@ -419,7 +419,7 @@
   }
 
   .shiny-cta.shiny-cta-secondary:is(:hover, :focus-visible) {
-    background: linear-gradient(135deg, #800F32, #800F32) padding-box,
+    background: linear-gradient(135deg, #0E225C, #0E225C) padding-box,
       conic-gradient(
         from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
         transparent,
@@ -428,7 +428,7 @@
         var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
         transparent calc(var(--gradient-percent) * 4)
       ) border-box;
-    box-shadow: 0 12px 26px -6px rgba(128, 15, 50, 0.45);
+    box-shadow: 0 12px 26px -6px rgba(14,34,92, 0.45);
   }
 
   .shiny-cta:is(:hover, :focus-visible) > span::before {

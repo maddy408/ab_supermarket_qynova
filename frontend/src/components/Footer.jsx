@@ -30,7 +30,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-[#280610] text-[#F3E4CC] border-t border-[#D7A64D]/35 pt-16 pb-12">
+    <footer className="bg-[#061133] text-[#F3E4CC] border-t border-[#D7A64D]/35 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#D7A64D]/25">
@@ -59,21 +59,21 @@ const Footer = () => {
                 href={`https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-[#50091D] border border-[#E6A832]/55 hover:bg-[#E6A832] hover:text-[#280610] text-[#FCE694] flex items-center justify-center transition-all shadow-[0_0_12px_rgba(230,168,50,0.2)] hover:shadow-[0_0_16px_rgba(230,168,50,0.6)]"
+                className="w-10 h-10 rounded-xl gold-btn-shine text-[#061133] flex items-center justify-center transition-all shadow-[0_0_16px_rgba(230,168,50,0.45)] hover:shadow-[0_0_22px_rgba(252,230,148,0.8)] hover:scale-105"
                 title="Chat with us on WhatsApp"
               >
                 <MessageSquare className="w-5 h-5" />
               </a>
               <a
                 href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`}
-                className="w-10 h-10 rounded-xl bg-[#50091D] border border-[#E6A832]/55 hover:bg-[#E6A832] hover:text-[#280610] text-[#FCE694] flex items-center justify-center transition-all shadow-[0_0_12px_rgba(230,168,50,0.2)] hover:shadow-[0_0_16px_rgba(230,168,50,0.6)]"
+                className="w-10 h-10 rounded-xl gold-btn-shine text-[#061133] flex items-center justify-center transition-all shadow-[0_0_16px_rgba(230,168,50,0.45)] hover:shadow-[0_0_22px_rgba(252,230,148,0.8)] hover:scale-105"
                 title="Call AB Super Market"
               >
                 <Phone className="w-5 h-5" />
               </a>
               <a
                 href={`mailto:${settings.email}`}
-                className="w-10 h-10 rounded-xl bg-[#50091D] border border-[#E6A832]/55 hover:bg-[#E6A832] hover:text-[#280610] text-[#FCE694] flex items-center justify-center transition-all shadow-[0_0_12px_rgba(230,168,50,0.2)] hover:shadow-[0_0_16px_rgba(230,168,50,0.6)]"
+                className="w-10 h-10 rounded-xl gold-btn-shine text-[#061133] flex items-center justify-center transition-all shadow-[0_0_16px_rgba(230,168,50,0.45)] hover:shadow-[0_0_22px_rgba(252,230,148,0.8)] hover:scale-105"
                 title="Email us"
               >
                 <Mail className="w-5 h-5" />

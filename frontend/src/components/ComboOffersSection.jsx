@@ -20,7 +20,7 @@ const ComboOffersSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          style={{ background: 'linear-gradient(135deg, #50091D 0%, #800F32 60%, #50091D 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #0B1A4A 0%, #0E225C 60%, #0B1A4A 100%)' }}
           className="relative rounded-3xl overflow-hidden text-[#FFF8ED] shadow-2xl border-2 border-[#E6A832]/80"
         >
           {/* Subtle decorative light accents */}
@@ -76,7 +76,7 @@ const ComboOffersSection = () => {
                 </ShinyButton>
                 <a
                   href="#location"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold bg-[#280610]/70 text-[#FFF8ED] border border-[#E6A832] hover:bg-[#800F32] transition-all text-center"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold bg-[#280610]/70 text-[#FFF8ED] border border-[#E6A832] hover:bg-[#0E225C] transition-all text-center"
                 >
                   <span>Visit Our Store</span>
                   <ArrowRight className="w-4 h-4 gold-icon-glow" />

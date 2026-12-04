@@ -43,14 +43,14 @@ const TrustStrip = () => {
                 whileHover={{ y: -3 }}
                 className="flex items-start gap-4 p-4 rounded-2xl hover:bg-[#F3E4CC] transition-colors group"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#F3E4CC] text-[#50091D] border border-[#D7A64D]/45 flex items-center justify-center shrink-0 group-hover:bg-[#50091D] group-hover:text-[#F3D58A] transition-all duration-300 shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-[#F3E4CC] text-[#0B1A4A] border border-[#D7A64D]/45 flex items-center justify-center shrink-0 group-hover:bg-[#0B1A4A] group-hover:text-[#F3D58A] transition-all duration-300 shadow-sm">
                   <Icon className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-[#50091D] tracking-tight group-hover:text-[#800F32] transition-colors">
+                  <h3 className="font-bold text-base text-[#0B1A4A] tracking-tight group-hover:text-[#0E225C] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[#35131D] mt-1 leading-snug">
+                  <p className="text-sm text-[#000000] mt-1 leading-snug">
                     {item.description}
                   </p>
                 </div>

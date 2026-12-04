@@ -57,16 +57,16 @@ const PopularShowcaseSection = ({ onSelectCategory }) => {
               <Sparkles className="w-3.5 h-3.5 text-[#FFF9DC]" />
               <span>POPULAR AISLES</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#50091D] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B1A4A] tracking-tight">
               Shopper Favourites Across the Store
             </h2>
-            <p className="text-sm sm:text-base text-[#35131D] max-w-2xl">
+            <p className="text-sm sm:text-base text-[#000000] max-w-2xl">
               Quick highlights from our most visited supermarket aisles — from pantry staples and snacks to toys and beauty essentials.
             </p>
           </div>
           <a
             href="#departments"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#800F32] hover:text-[#50091D] transition-colors shrink-0 group"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0E225C] hover:text-[#0B1A4A] transition-colors shrink-0 group"
           >
             <span>View All {departments.length} Departments</span>
             <ArrowRight className="w-4 h-4 gold-icon-glow group-hover:translate-x-1 transition-transform" />
@@ -109,7 +109,7 @@ const PopularShowcaseSection = ({ onSelectCategory }) => {
                     </span>
                   </div>
                   <div className="p-3.5 flex items-center justify-between gap-2">
-                    <h3 className="text-xs sm:text-sm font-black text-[#50091D] group-hover:text-[#800F32] transition-colors line-clamp-1">
+                    <h3 className="text-xs sm:text-sm font-black text-[#0B1A4A] group-hover:text-[#0E225C] transition-colors line-clamp-1">
                       {dept.name}
                     </h3>
                     <ArrowRight className="w-3.5 h-3.5 gold-icon-glow shrink-0 group-hover:translate-x-0.5 transition-transform" />

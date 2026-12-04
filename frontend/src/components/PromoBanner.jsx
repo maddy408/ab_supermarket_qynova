@@ -7,7 +7,7 @@ import { ShinyButton } from '@/components/ui/shiny-button';
 
 const PromoBanner = () => {
   return (
-    <section className="relative bg-[#50091D] text-[#FFF8ED] py-20 lg:py-24 overflow-hidden">
+    <section className="relative bg-[#0B1A4A] text-[#FFF8ED] py-20 lg:py-24 overflow-hidden">
       {/* Background Image with Deep Burgundy Overlay (Packaged Grocery Aisle) */}
       <div className="absolute inset-0 z-0">
         <img
@@ -16,7 +16,7 @@ const PromoBanner = () => {
           className="w-full h-full object-cover object-center opacity-20"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#280610] via-[#50091D]/92 to-[#800F32]/85" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#280610] via-[#0B1A4A]/92 to-[#0E225C]/85" />
         <div className="absolute inset-0 pointer-events-none opacity-45">
           <SparklesCore
             id="promo-sparkles"
@@ -64,7 +64,7 @@ const PromoBanner = () => {
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.98 }}
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold bg-[#50091D] text-[#FFF8ED] border border-[#D7A64D] hover:bg-[#800F32] hover:border-[#F3D58A] transition-all text-center"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold bg-[#0B1A4A] text-[#FFF8ED] border border-[#D7A64D] hover:bg-[#0E225C] hover:border-[#F3D58A] transition-all text-center"
             >
               <ShoppingBag className="w-5 h-5 text-[#F3D58A]" />
               <span>Contact Our Store</span>

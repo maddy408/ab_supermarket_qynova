@@ -44,14 +44,14 @@ const Navbar = () => {
   return (
     <>
       {/* Top micro bar - White #FFFFFF with Burgundy accents */}
-      <div className="bg-[#FFFFFF] text-[#35131D] text-xs py-2 px-4 border-b border-[#D7A64D]/30 hidden md:block">
+      <div className="bg-[#FFFFFF] text-[#000000] text-xs py-2 px-4 border-b border-[#D7A64D]/30 hidden md:block">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5 text-[#35131D]">
-              <MapPin className="w-3.5 h-3.5 text-[#800F32]" />
+            <span className="flex items-center gap-1.5 text-[#000000]">
+              <MapPin className="w-3.5 h-3.5 text-[#0E225C]" />
               Pavoorchatram, Tamil Nadu
             </span>
-            <span className="flex items-center gap-1.5 text-[#35131D]">
+            <span className="flex items-center gap-1.5 text-[#000000]">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               {settings.opening_hours}
             </span>
@@ -59,9 +59,9 @@ const Navbar = () => {
           <div className="flex items-center gap-6">
             <a
               href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`}
-              className="flex items-center gap-1.5 text-[#50091D] hover:text-[#800F32] font-semibold transition-colors"
+              className="flex items-center gap-1.5 text-[#0B1A4A] hover:text-[#0E225C] font-semibold transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#800F32]" />
+              <Phone className="w-3.5 h-3.5 text-[#0E225C]" />
               {settings.phone}
             </a>
           </div>
@@ -70,8 +70,8 @@ const Navbar = () => {
 
       {/* Main Sticky Navbar - Clean White #FFFFFF */}
       <header
-        className={`sticky top-0 z-50 w-full bg-[#FFFFFF]/95 backdrop-blur-md text-[#35131D] border-b border-[#D7A64D]/35 transition-all duration-300 ${
-          scrolled ? 'shadow-[0_8px_28px_-8px_rgba(80,9,29,0.14)] py-2.5' : 'py-3.5'
+        className={`sticky top-0 z-50 w-full bg-[#FFFFFF]/95 backdrop-blur-md text-[#000000] border-b border-[#D7A64D]/35 transition-all duration-300 ${
+          scrolled ? 'shadow-[0_8px_28px_-8px_rgba(11,26,74,0.14)] py-2.5' : 'py-3.5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -83,10 +83,10 @@ const Navbar = () => {
                 className="group-hover:scale-105 transition-transform duration-300"
               />
               <div className="flex flex-col">
-                <span className="text-lg sm:text-xl font-black tracking-tight leading-none text-[#50091D]">
+                <span className="text-lg sm:text-xl font-black tracking-tight leading-none text-[#0B1A4A]">
                   AB SUPER MARKET
                 </span>
-                <span className="text-[10px] uppercase tracking-widest font-bold text-[#800F32] mt-0.5">
+                <span className="text-[10px] uppercase tracking-widest font-bold text-[#0E225C] mt-0.5">
                   Pavoorchatram
                 </span>
               </div>
@@ -103,8 +103,8 @@ const Navbar = () => {
                     onClick={() => setActiveSection(link.id)}
                     className={`relative px-3.5 py-2 rounded-xl text-sm font-semibold tracking-wide transition-colors ${
                       isActive
-                        ? 'bg-[#FFF8ED] text-[#50091D]'
-                        : 'text-[#35131D] hover:text-[#800F32] hover:bg-[#FFF8ED]/70'
+                        ? 'bg-[#FFF8ED] text-[#0B1A4A]'
+                        : 'text-[#000000] hover:text-[#0E225C] hover:bg-[#FFF8ED]/70'
                     }`}
                   >
                     <span>{link.name}</span>
@@ -131,7 +131,7 @@ const Navbar = () => {
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-[#50091D] hover:bg-[#FFF8ED] transition-colors"
+              className="lg:hidden p-2 rounded-lg text-[#0B1A4A] hover:bg-[#FFF8ED] transition-colors"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -155,8 +155,8 @@ const Navbar = () => {
                     }}
                     className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-colors flex items-center justify-between ${
                       isActive
-                        ? 'bg-[#FFF8ED] text-[#50091D] border border-[#D7A64D]/50'
-                        : 'text-[#35131D] hover:text-[#800F32] hover:bg-[#FFF8ED]/70'
+                        ? 'bg-[#FFF8ED] text-[#0B1A4A] border border-[#D7A64D]/50'
+                        : 'text-[#000000] hover:text-[#0E225C] hover:bg-[#FFF8ED]/70'
                     }`}
                   >
                     <span>{link.name}</span>
@@ -175,9 +175,9 @@ const Navbar = () => {
                 </a>
                 <a
                   href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[#D7A64D]/60 text-[#50091D] text-sm font-semibold hover:bg-[#FFF8ED] transition-colors"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[#D7A64D]/60 text-[#0B1A4A] text-sm font-semibold hover:bg-[#FFF8ED] transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-[#800F32]" />
+                  <Phone className="w-4 h-4 text-[#0E225C]" />
                   <span>Call: {settings.phone}</span>
                 </a>
               </div>

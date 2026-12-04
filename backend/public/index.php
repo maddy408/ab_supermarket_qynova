@@ -23,8 +23,8 @@ CorsMiddleware::handle();
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'];
 
-// Handle direct image file serving from backend /uploads/departments/
-if (str_starts_with($uri, '/uploads/departments/')) {
+// Handle direct image file serving from backend /uploads/
+if (str_starts_with($uri, '/uploads/')) {
     $filePath = __DIR__ . $uri;
     if (file_exists($filePath) && !is_dir($filePath)) {
         $ext = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
@@ -83,6 +83,53 @@ try {
     if (preg_match('#^/api/departments/(\d+)$#', $uri, $matches) && $method === 'GET') {
         require_once __DIR__ . '/../controllers/DepartmentController.php';
         (new DepartmentController())->show((int)$matches[1]);
+    }
+
+    // 4. Public Gallery Images
+    if ($uri === '/api/gallery' && $method === 'GET') {
+        require_once __DIR__ . '/../controllers/AdminController.php';
+        (new AdminController())->getGallery();
+    }
+
+    // 5. Admin Login
+    if ($uri === '/api/admin/login' && $method === 'POST') {
+        require_once __DIR__ . '/../controllers/AdminController.php';
+        (new AdminController())->login();
+    }
+
+    // 6. Protected Admin Routes
+    if (str_starts_with($uri, '/api/admin/')) {
+        require_once __DIR__ . '/../controllers/AdminController.php';
+        AdminController::requireAuth();
+
+        if ($uri === '/api/admin/settings' && $method === 'PUT') {
+            require_once __DIR__ . '/../controllers/SettingsController.php';
+            (new SettingsController())->update();
+        }
+
+        if ($uri === '/api/admin/upload' && $method === 'POST') {
+            (new AdminController())->uploadImage();
+        }
+
+        if ($uri === '/api/admin/gallery' && $method === 'POST') {
+            (new AdminController())->addGalleryImage();
+        }
+
+        if (preg_match('#^/api/admin/gallery/(\d+)$#', $uri, $matches) && $method === 'DELETE') {
+            (new AdminController())->deleteGalleryImage((int)$matches[1]);
+        }
+
+        if ($uri === '/api/admin/departments' && $method === 'POST') {
+            (new AdminController())->createDepartment();
+        }
+
+        if (preg_match('#^/api/admin/departments/(\d+)$#', $uri, $matches) && $method === 'PUT') {
+            (new AdminController())->updateDepartment((int)$matches[1]);
+        }
+
+        if (preg_match('#^/api/admin/departments/(\d+)$#', $uri, $matches) && $method === 'DELETE') {
+            (new AdminController())->deleteDepartment((int)$matches[1]);
+        }
     }
 
     // Default 404 for unmatched routes

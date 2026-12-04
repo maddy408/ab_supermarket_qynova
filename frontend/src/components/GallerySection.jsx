@@ -101,10 +101,10 @@ const GallerySection = () => {
             <Sparkles className="w-3.5 h-3.5 text-[#FFF9DC]" />
             <span>STORE TOUR &amp; ATMOSPHERE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#50091D] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1A4A] tracking-tight">
             Take a Visual Tour of AB Super Market
           </h2>
-          <p className="text-[#35131D] text-base sm:text-lg">
+          <p className="text-[#000000] text-base sm:text-lg">
             A glimpse into our bright packaged-goods aisles, chilled dairy coolers, and welcoming shopping atmosphere.
           </p>
         </motion.div>
@@ -128,7 +128,7 @@ const GallerySection = () => {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#280610]/92 via-[#50091D]/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-[#FFF8ED]">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#280610]/92 via-[#0B1A4A]/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-[#FFF8ED]">
                 <span className="text-xs uppercase tracking-wider font-bold text-[#FCE694]">
                   {item.category}
                 </span>
@@ -157,7 +157,7 @@ const GallerySection = () => {
             {/* Close button */}
             <button
               onClick={closeLightbox}
-              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-[#50091D]/80 border border-[#D7A64D]/55 hover:bg-[#D7A64D] hover:text-[#280610] text-[#FFF8ED] flex items-center justify-center transition-colors z-50"
+              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-[#0B1A4A]/80 border border-[#D7A64D]/55 hover:bg-[#D7A64D] hover:text-[#280610] text-[#FFF8ED] flex items-center justify-center transition-colors z-50"
               aria-label="Close image modal"
             >
               <X className="w-6 h-6" />
@@ -166,7 +166,7 @@ const GallerySection = () => {
             {/* Previous button */}
             <button
               onClick={prevImage}
-              className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#50091D]/80 border border-[#D7A64D]/55 hover:bg-[#800F32] hover:border-[#F3D58A] text-[#FFF8ED] flex items-center justify-center transition-all z-50"
+              className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0B1A4A]/80 border border-[#D7A64D]/55 hover:bg-[#0E225C] hover:border-[#F3D58A] text-[#FFF8ED] flex items-center justify-center transition-all z-50"
               aria-label="Previous image"
             >
               <ChevronLeft className="w-7 h-7" />
@@ -175,7 +175,7 @@ const GallerySection = () => {
             {/* Next button */}
             <button
               onClick={nextImage}
-              className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#50091D]/80 border border-[#D7A64D]/55 hover:bg-[#800F32] hover:border-[#F3D58A] text-[#FFF8ED] flex items-center justify-center transition-all z-50"
+              className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0B1A4A]/80 border border-[#D7A64D]/55 hover:bg-[#0E225C] hover:border-[#F3D58A] text-[#FFF8ED] flex items-center justify-center transition-all z-50"
               aria-label="Next image"
             >
               <ChevronRight className="w-7 h-7" />
@@ -197,19 +197,19 @@ const GallerySection = () => {
                   className="max-h-[70vh] w-auto object-contain"
                 />
               </div>
-              <div className="p-6 bg-[#FFF8ED] text-[#35131D] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div className="p-6 bg-[#FFF8ED] text-[#000000] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <span className="text-xs uppercase font-extrabold tracking-widest text-[#800F32]">
+                  <span className="text-xs uppercase font-extrabold tracking-widest text-[#0E225C]">
                     {galleryItems[activeImageIndex].category} • {activeImageIndex + 1} of {galleryItems.length}
                   </span>
-                  <h3 className="text-xl font-bold mt-1 text-[#50091D]">
+                  <h3 className="text-xl font-bold mt-1 text-[#0B1A4A]">
                     {galleryItems[activeImageIndex].title}
                   </h3>
-                  <p className="text-sm text-[#35131D] mt-1 max-w-xl">
+                  <p className="text-sm text-[#000000] mt-1 max-w-xl">
                     {galleryItems[activeImageIndex].description}
                   </p>
                 </div>
-                <span className="text-xs px-3 py-1.5 rounded-full bg-[#F3E4CC] border border-[#D7A64D]/50 text-[#50091D] font-semibold shrink-0">
+                <span className="text-xs px-3 py-1.5 rounded-full bg-[#F3E4CC] border border-[#D7A64D]/50 text-[#0B1A4A] font-semibold shrink-0">
                   AB Super Market, Pavoorchatram
                 </span>
               </div>

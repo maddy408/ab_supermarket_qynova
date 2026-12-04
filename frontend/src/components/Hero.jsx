@@ -27,7 +27,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative bg-[#FFFFFF] text-[#35131D] overflow-hidden min-h-[calc(100vh-110px)] flex items-center border-b border-[#D7A64D]/30"
+      className="relative bg-[#FFFFFF] text-[#000000] overflow-hidden min-h-[calc(100vh-110px)] flex items-center border-b border-[#D7A64D]/30"
     >
       {/* Subtle Champagne Gold sparkle particles backdrop */}
       <div className="absolute inset-0 pointer-events-none z-0 opacity-40">
@@ -66,7 +66,7 @@ const Hero = () => {
 
             {/* Headings */}
             <motion.div variants={itemVariants} className="space-y-2">
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-black tracking-tight leading-[1.08] text-[#50091D]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-black tracking-tight leading-[1.08] text-[#0B1A4A]">
                 Everything Your Home Needs.
               </h1>
               <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black tracking-tight text-gold-shine">
@@ -77,7 +77,7 @@ const Hero = () => {
             {/* Description */}
             <motion.p
               variants={itemVariants}
-              className="text-[#35131D] text-base sm:text-lg leading-relaxed max-w-xl"
+              className="text-[#000000] text-base sm:text-lg leading-relaxed max-w-xl"
             >
               Discover groceries, everyday essentials and quality products at AB Super Market.
             </motion.p>
@@ -85,7 +85,7 @@ const Hero = () => {
             {/* Quick FMCG & Lifestyle Highlights */}
             <motion.div
               variants={itemVariants}
-              className="grid grid-cols-2 gap-x-4 gap-y-2.5 pt-1 text-xs sm:text-sm font-semibold text-[#35131D]"
+              className="grid grid-cols-2 gap-x-4 gap-y-2.5 pt-1 text-xs sm:text-sm font-semibold text-[#000000]"
             >
               <div className="flex items-center gap-2.5">
                 <span className="gold-check-circle w-4 h-4 rounded-full inline-flex items-center justify-center shrink-0">
@@ -126,7 +126,7 @@ const Hero = () => {
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 href="#location"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold bg-[#50091D] text-[#FFF8ED] border border-[#E6A832] hover:bg-[#800F32] transition-colors shadow-md text-center"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold bg-[#0B1A4A] text-[#FFF8ED] border border-[#E6A832] hover:bg-[#0E225C] transition-colors shadow-md text-center"
               >
                 <MapPin className="w-5 h-5 gold-icon-glow" />
                 <span>Visit Our Store</span>
@@ -154,19 +154,19 @@ const Hero = () => {
                   className="w-full h-[360px] sm:h-[460px] lg:h-[520px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#280610]/75 via-[#50091D]/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#280610]/75 via-[#0B1A4A]/10 to-transparent" />
 
                 {/* Bottom Store Banner inside Hero Frame */}
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 p-3.5 sm:p-4 rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E6A832]/75 shadow-lg flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-[#50091D] text-[#FCE694] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(230,168,50,0.45)]">
+                    <div className="w-9 h-9 rounded-xl bg-[#0B1A4A] text-[#FCE694] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(230,168,50,0.45)]">
                       <ShoppingCart className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[11px] text-[#800F32] font-extrabold uppercase tracking-wider truncate">
+                      <p className="text-[11px] text-[#0E225C] font-extrabold uppercase tracking-wider truncate">
                         Complete Family Hypermarket
                       </p>
-                      <p className="text-xs sm:text-sm font-bold text-[#35131D] truncate">
+                      <p className="text-xs sm:text-sm font-bold text-[#000000] truncate">
                         Groceries • Snacks • Home Care • Gifts &amp; Toys
                       </p>
                     </div>
@@ -192,7 +192,7 @@ const Hero = () => {
                       alt={item.label}
                       className="w-10 h-10 rounded-xl object-cover shrink-0"
                     />
-                    <span className="text-[11px] font-bold text-[#35131D] leading-tight pr-1">
+                    <span className="text-[11px] font-bold text-[#000000] leading-tight pr-1">
                       {item.label}
                     </span>
                   </div>

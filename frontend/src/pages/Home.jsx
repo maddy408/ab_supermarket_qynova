@@ -19,7 +19,7 @@ const Home = () => {
   const [selectedDepartment, setSelectedDepartment] = useState(null);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#35131D] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#000000] overflow-x-clip">
       <Navbar />
       <main className="flex-grow">
         <Hero />

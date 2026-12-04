@@ -16,7 +16,7 @@ const glowColorMap = {
   blue: { base: 220, spread: 120 },
   purple: { base: 280, spread: 120 },
   green: { base: 42, spread: 14 },  // Mapped to Luminous Metallic Gold (#E6A832 / #FCE694)
-  red: { base: 342, spread: 15 },   // Wine Red (#800F32)
+  red: { base: 342, spread: 15 },   // Wine Red (#0E225C)
   orange: { base: 342, spread: 20 },// Wine Red / Burgundy glow
   gold: { base: 42, spread: 14 },
   wine: { base: 342, spread: 18 },
@@ -60,7 +60,7 @@ const GlowCard: React.FC<GlowCardProps> = ({
   }, []);
 
   const { base, spread } = glowColorMap[glowColor] || glowColorMap.gold;
-  const bg = variant === 'burgundy' ? '#50091D' : variant === 'cream' ? '#FFF8ED' : '#FFFFFF';
+  const bg = variant === 'burgundy' ? '#0B1A4A' : variant === 'cream' ? '#FFF8ED' : '#FFFFFF';
 
   const getSizeClasses = () => {
     if (customSize) return '';
@@ -102,7 +102,7 @@ const GlowCard: React.FC<GlowCardProps> = ({
       className={cn(
         getSizeClasses(),
         !customSize && 'aspect-[3/4]',
-        'rounded-2xl sm:rounded-3xl relative shadow-[0_8px_24px_-10px_rgba(80,9,29,0.16)] hover:shadow-[0_14px_32px_-8px_rgba(80,9,29,0.24)] transition-shadow duration-300',
+        'rounded-2xl sm:rounded-3xl relative shadow-[0_8px_24px_-10px_rgba(11,26,74,0.16)] hover:shadow-[0_14px_32px_-8px_rgba(11,26,74,0.24)] transition-shadow duration-300',
         className
       )}
     >

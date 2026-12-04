@@ -108,15 +108,15 @@ const DepartmentsSection = ({ onSelectCategory }) => {
             <span>SUPERMARKET DEPARTMENTS</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#50091D] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1A4A] tracking-tight">
             Explore Our Departments
           </h2>
 
-          <p className="text-base sm:text-lg font-bold text-[#800F32] tracking-tight">
+          <p className="text-base sm:text-lg font-bold text-[#0E225C] tracking-tight">
             Everything You Need, All Under One Roof.
           </p>
 
-          <p className="text-[#35131D] text-sm sm:text-base leading-relaxed">
+          <p className="text-[#000000] text-sm sm:text-base leading-relaxed">
             Discover groceries, packaged foods, dairy, snacks, beverages, home care, personal care,
             fashion accessories, gifts, toys, and storage utility products at AB Super Market.
           </p>
@@ -128,7 +128,7 @@ const DepartmentsSection = ({ onSelectCategory }) => {
             type="button"
             onClick={() => handleManualSlide(-1)}
             aria-label="Slide categories left"
-            className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-[#E6A832]/65 text-[#50091D] hover:bg-[#50091D] hover:text-[#FCE694] shadow-sm flex items-center justify-center transition-all cursor-pointer"
+            className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-[#E6A832]/65 text-[#0B1A4A] hover:bg-[#0B1A4A] hover:text-[#FCE694] shadow-sm flex items-center justify-center transition-all cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -136,7 +136,7 @@ const DepartmentsSection = ({ onSelectCategory }) => {
             type="button"
             onClick={() => handleManualSlide(1)}
             aria-label="Slide categories right"
-            className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-[#E6A832]/65 text-[#50091D] hover:bg-[#50091D] hover:text-[#FCE694] shadow-sm flex items-center justify-center transition-all cursor-pointer"
+            className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-[#E6A832]/65 text-[#0B1A4A] hover:bg-[#0B1A4A] hover:text-[#FCE694] shadow-sm flex items-center justify-center transition-all cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -187,7 +187,7 @@ const DepartmentsSection = ({ onSelectCategory }) => {
 
                       {/* Compact Tag Pill */}
                       <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#FFF8ED]/95 backdrop-blur-sm border border-[#E6A832]/65 text-[#000000] text-[11px] font-extrabold shadow-sm flex items-center gap-1 max-w-[85%] truncate">
-                        <Tag className="w-3 h-3 text-[#800F32] shrink-0" />
+                        <Tag className="w-3 h-3 text-[#0E225C] shrink-0" />
                         <span className="truncate">{cat.tag}</span>
                       </div>
                     </div>

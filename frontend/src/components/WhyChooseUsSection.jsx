@@ -75,15 +75,15 @@ const WhyChooseUsSection = () => {
             <Sparkles className="w-3.5 h-3.5 text-[#FFF9DC]" />
             <span>THE AB SUPER MARKET ADVANTAGE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#50091D] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1A4A] tracking-tight">
             Why Choose AB Super Market
           </h2>
-          <p className="text-[#35131D] text-base sm:text-lg">
+          <p className="text-[#000000] text-base sm:text-lg">
             Built on quality products, wide supermarket variety, and friendly neighbourhood service for every family in Pavoorchatram.
           </p>
         </motion.div>
 
-        {/* 6 GlareCard 3D Spotlight Cards Grid */}
+        {/* 6 GlareCard Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {benefits.map((benefit, idx) => {
             const Icon = benefit.icon;
@@ -99,13 +99,13 @@ const WhyChooseUsSection = () => {
                 <GlareCard className="p-7 h-full group">
                   <div className="flex flex-col justify-between h-full">
                     <div>
-                      <div className="w-13 h-13 rounded-2xl gold-btn-shine text-[#50091D] flex items-center justify-center mb-5 shadow-md group-hover:scale-105 transition-transform duration-300">
+                      <div className="w-13 h-13 rounded-2xl gold-btn-shine text-[#0B1A4A] flex items-center justify-center mb-5 shadow-md">
                         <Icon className="w-6 h-6" />
                       </div>
                       <span className="text-xs font-extrabold uppercase tracking-wider text-[#FCE694]">
                         {benefit.subtitle}
                       </span>
-                      <h3 className="text-xl font-black text-white tracking-tight mt-1 mb-2.5 group-hover:text-[#FCE694] transition-colors">
+                      <h3 className="text-xl font-black text-white tracking-tight mt-1 mb-2.5">
                         {benefit.title}
                       </h3>
                       <p className="text-white/85 text-sm leading-relaxed font-medium">

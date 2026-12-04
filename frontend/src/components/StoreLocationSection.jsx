@@ -29,10 +29,10 @@ const StoreLocationSection = () => {
             <Store className="w-3.5 h-3.5 text-[#FFF9DC]" />
             <span>STORE LOCATION &amp; DIRECTIONS</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#50091D] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1A4A] tracking-tight">
             Visit AB Super Market
           </h2>
-          <p className="text-[#35131D] text-base sm:text-lg">
+          <p className="text-[#000000] text-base sm:text-lg">
             Easily accessible on the main Surandai Road in Pavoorchatram, with convenient customer parking and welcoming staff.
           </p>
         </motion.div>
@@ -52,10 +52,10 @@ const StoreLocationSection = () => {
               <div className="flex items-center gap-3">
                 <BrandLogo size="lg" />
                 <div>
-                  <h3 className="text-2xl font-black text-[#50091D] tracking-tight">
+                  <h3 className="text-2xl font-black text-[#0B1A4A] tracking-tight">
                     {settings.business_name}
                   </h3>
-                  <p className="text-xs text-[#800F32] font-bold uppercase tracking-wider">
+                  <p className="text-xs text-[#0E225C] font-bold uppercase tracking-wider">
                     Pavoorchatram, Tenkasi District
                   </p>
                 </div>
@@ -63,35 +63,35 @@ const StoreLocationSection = () => {
 
               {/* Verified Address */}
               <div className="p-4 rounded-2xl bg-[#F3E4CC]/75 border border-[#D7A64D]/45 space-y-1">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#800F32]">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#0E225C]">
                   <MapPin className="w-4 h-4 text-[#D7A64D]" />
                   <span>Physical Address</span>
                 </div>
-                <p className="text-base font-bold text-[#35131D] leading-snug">
+                <p className="text-base font-bold text-[#000000] leading-snug">
                   {settings.address}
                 </p>
               </div>
 
               {/* Operating Hours */}
               <div className="p-4 rounded-2xl bg-[#F3E4CC]/75 border border-[#D7A64D]/45 space-y-1">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#800F32]">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#0E225C]">
                   <Clock className="w-4 h-4 text-[#D7A64D]" />
                   <span>Store Hours</span>
                 </div>
-                <p className="text-base font-bold text-[#50091D]">
+                <p className="text-base font-bold text-[#0B1A4A]">
                   {settings.opening_hours}
                 </p>
-                <span className="text-xs text-[#800F32] font-semibold inline-block">
+                <span className="text-xs text-[#0E225C] font-semibold inline-block">
                   ● Open 7 days a week, including holidays
                 </span>
               </div>
 
               {/* Owner Info */}
-              <div className="text-sm text-[#35131D]">
-                <span className="font-semibold text-[#50091D]">Proprietor: </span>
+              <div className="text-sm text-[#000000]">
+                <span className="font-semibold text-[#0B1A4A]">Proprietor: </span>
                 {settings.owner_name}
                 {settings.owner_phone && (
-                  <span className="block text-xs font-bold text-[#800F32] mt-0.5">
+                  <span className="block text-xs font-bold text-[#0E225C] mt-0.5">
                     Personal: <a href={`tel:${settings.owner_phone.replace(/[^0-9+]/g, '')}`} className="hover:underline">{settings.owner_phone}</a>
                   </span>
                 )}
@@ -115,7 +115,7 @@ const StoreLocationSection = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-bold bg-[#50091D] text-[#FFF8ED] border border-[#E6A832] hover:bg-[#800F32] hover:border-[#FCE694] transition-all text-center text-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-bold bg-[#0B1A4A] text-[#FFF8ED] border border-[#E6A832] hover:bg-[#0E225C] hover:border-[#FCE694] transition-all text-center text-sm"
               >
                 <Phone className="w-4 h-4 gold-icon-glow" />
                 <span>Call: {settings.phone}</span>
@@ -141,8 +141,8 @@ const StoreLocationSection = () => {
             />
             
             {/* Overlay pill */}
-            <div className="absolute top-4 left-4 bg-[#FFF8ED]/95 backdrop-blur-md px-4 py-2 rounded-2xl shadow-md border border-[#D7A64D]/60 text-xs font-bold text-[#50091D] flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#800F32] animate-ping" />
+            <div className="absolute top-4 left-4 bg-[#FFF8ED]/95 backdrop-blur-md px-4 py-2 rounded-2xl shadow-md border border-[#D7A64D]/60 text-xs font-bold text-[#0B1A4A] flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#0E225C] animate-ping" />
               AB SUPER MARKET – Pavoorchatram
             </div>
           </motion.div>

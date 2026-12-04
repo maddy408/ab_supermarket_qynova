@@ -14,7 +14,7 @@ const ContactSection = () => {
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}`;
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-[#FFFFFF] text-[#35131D] relative overflow-hidden">
+    <section id="contact" className="py-20 lg:py-28 bg-[#FFFFFF] text-[#000000] relative overflow-hidden">
       {/* Subtle decorative glow */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#D7A64D]/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -32,10 +32,10 @@ const ContactSection = () => {
             <Sparkles className="w-3.5 h-3.5 text-[#FFF9DC]" />
             <span>CONTACT OUR STORE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#50091D] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1A4A] tracking-tight">
             We'd Love to Welcome You!
           </h2>
-          <p className="text-[#35131D] text-base sm:text-lg">
+          <p className="text-[#000000] text-base sm:text-lg">
             Reach our store directly by phone, WhatsApp, or email, or visit us on Surandai Road in Pavoorchatram.
           </p>
         </motion.div>
@@ -45,13 +45,13 @@ const ContactSection = () => {
           {/* Left Column - Direct Contact Cards */}
           <div className="lg:col-span-6 space-y-6 flex flex-col">
             <div className="space-y-3">
-              <span className="text-xs uppercase tracking-widest font-extrabold text-[#800F32]">
+              <span className="text-xs uppercase tracking-widest font-extrabold text-[#0E225C]">
                 DIRECT STORE CONNECT
               </span>
-              <h3 className="text-3xl font-black text-[#50091D] tracking-tight">
+              <h3 className="text-3xl font-black text-[#0B1A4A] tracking-tight">
                 {settings.business_name}
               </h3>
-              <p className="text-[#35131D] text-sm leading-relaxed">
+              <p className="text-[#000000] text-sm leading-relaxed">
                 Connect directly with store management for product stock details, family festive packs, or store hours.
               </p>
             </div>
@@ -60,14 +60,14 @@ const ContactSection = () => {
               {/* Phone Action */}
               <a
                 href={`tel:${cleanPhone}`}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D7A64D]/50 hover:border-[#800F32] shadow-sm hover:shadow-md transition-all group"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D7A64D]/50 hover:border-[#0E225C] shadow-sm hover:shadow-md transition-all group"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#50091D] text-[#F3D58A] border border-[#D7A64D]/45 flex items-center justify-center shrink-0 group-hover:bg-[#800F32] group-hover:scale-105 transition-all shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-[#0B1A4A] text-[#F3D58A] border border-[#D7A64D]/45 flex items-center justify-center shrink-0 group-hover:bg-[#0E225C] group-hover:scale-105 transition-all shadow-sm">
                   <Phone className="w-6 h-6" />
                 </div>
                 <div>
-                  <span className="text-xs text-[#35131D]/75 uppercase font-semibold">Call Store Directly</span>
-                  <p className="text-base font-bold text-[#50091D] group-hover:text-[#800F32] transition-colors">
+                  <span className="text-xs text-[#000000]/75 uppercase font-semibold">Call Store Directly</span>
+                  <p className="text-base font-bold text-[#000000] group-hover:text-[#0E225C] transition-colors">
                     {settings.phone}
                   </p>
                 </div>
@@ -76,14 +76,14 @@ const ContactSection = () => {
               {/* Owner Personal Phone Action */}
               <a
                 href={`tel:${cleanOwnerPhone}`}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D7A64D]/50 hover:border-[#800F32] shadow-sm hover:shadow-md transition-all group"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D7A64D]/50 hover:border-[#0E225C] shadow-sm hover:shadow-md transition-all group"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#50091D] text-[#F3D58A] border border-[#D7A64D]/45 flex items-center justify-center shrink-0 group-hover:bg-[#800F32] group-hover:scale-105 transition-all shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-[#0B1A4A] text-[#F3D58A] border border-[#D7A64D]/45 flex items-center justify-center shrink-0 group-hover:bg-[#0E225C] group-hover:scale-105 transition-all shadow-sm">
                   <Phone className="w-6 h-6" />
                 </div>
                 <div>
-                  <span className="text-xs text-[#35131D]/75 uppercase font-semibold">Owner Personal ({settings.owner_name})</span>
-                  <p className="text-base font-bold text-[#50091D] group-hover:text-[#800F32] transition-colors">
+                  <span className="text-xs text-[#000000]/75 uppercase font-semibold">Owner Personal ({settings.owner_name})</span>
+                  <p className="text-base font-bold text-[#000000] group-hover:text-[#0E225C] transition-colors">
                     {settings.owner_phone}
                   </p>
                 </div>
@@ -94,14 +94,14 @@ const ContactSection = () => {
                 href={`https://wa.me/${cleanWhatsapp}?text=Hello%20AB%20Super%20Market,%20I%20would%20like%20information%20about%20your%20store.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D7A64D]/50 hover:border-[#800F32] shadow-sm hover:shadow-md transition-all group"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D7A64D]/50 hover:border-[#0E225C] shadow-sm hover:shadow-md transition-all group"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#800F32] text-[#FFF8ED] border border-[#D7A64D]/45 flex items-center justify-center shrink-0 group-hover:bg-[#50091D] group-hover:scale-105 transition-all shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-[#0E225C] text-[#FFF8ED] border border-[#D7A64D]/45 flex items-center justify-center shrink-0 group-hover:bg-[#0B1A4A] group-hover:scale-105 transition-all shadow-sm">
                   <MessageSquare className="w-6 h-6" />
                 </div>
                 <div>
-                  <span className="text-xs text-[#35131D]/75 uppercase font-semibold">WhatsApp Message</span>
-                  <p className="text-base font-bold text-[#50091D] group-hover:text-[#800F32] transition-colors">
+                  <span className="text-xs text-[#000000]/75 uppercase font-semibold">WhatsApp Message</span>
+                  <p className="text-base font-bold text-[#000000] group-hover:text-[#0E225C] transition-colors">
                     {settings.whatsapp}
                   </p>
                 </div>
@@ -116,8 +116,8 @@ const ContactSection = () => {
                   <Mail className="w-6 h-6" />
                 </div>
                 <div className="overflow-hidden">
-                  <span className="text-xs text-[#35131D]/75 uppercase font-semibold">Official Email</span>
-                  <p className="text-base font-bold text-[#50091D] group-hover:text-[#800F32] transition-colors truncate">
+                  <span className="text-xs text-[#000000]/75 uppercase font-semibold">Official Email</span>
+                  <p className="text-base font-bold text-[#000000] group-hover:text-[#0E225C] transition-colors truncate">
                     {settings.email}
                   </p>
                 </div>
@@ -126,53 +126,53 @@ const ContactSection = () => {
           </div>
 
           {/* Right Column - Display-Only Store Visit Card */}
-          <div className="lg:col-span-6 bg-[#FFFFFF] text-[#35131D] rounded-3xl p-7 sm:p-9 shadow-xl border border-[#D7A64D]/55 flex flex-col space-y-5">
+          <div className="lg:col-span-6 bg-[#FFFFFF] text-[#000000] rounded-3xl p-7 sm:p-9 shadow-xl border border-[#D7A64D]/55 flex flex-col space-y-5">
             <div className="space-y-5">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#800F32]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0E225C]">
                   Visit Our Store
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#50091D] mt-1">
+                <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0B1A4A] mt-1">
                   Pavoorchatram Store Details
                 </h3>
-                <p className="text-xs sm:text-sm text-[#35131D] mt-1">
+                <p className="text-xs sm:text-sm text-[#000000] mt-1">
                   Walk in any day of the week for groceries, snacks, dairy, personal care, gifts, toys, and home essentials.
                 </p>
               </div>
 
               <div className="p-4 rounded-2xl bg-[#FFF8ED]/75 border border-[#D7A64D]/45 flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#D7A64D]/45 flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5 text-[#800F32]" />
+                  <MapPin className="w-5 h-5 text-[#0E225C]" />
                 </div>
                 <div>
-                  <span className="text-xs uppercase font-bold text-[#800F32]">Store Address</span>
-                  <p className="text-sm font-bold text-[#50091D] mt-0.5 leading-snug">
+                  <span className="text-xs uppercase font-bold text-[#0E225C]">Store Address</span>
+                  <p className="text-sm font-bold text-[#000000] mt-0.5 leading-snug">
                     {settings.address}
                   </p>
-                  <p className="text-xs text-[#35131D]/80 mt-1">Proprietor: {settings.owner_name}</p>
+                  <p className="text-xs text-[#000000]/80 mt-1">Proprietor: {settings.owner_name}</p>
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-[#FFF8ED]/75 border border-[#D7A64D]/45 flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#D7A64D]/45 flex items-center justify-center shrink-0">
-                  <Clock className="w-5 h-5 text-[#800F32]" />
+                  <Clock className="w-5 h-5 text-[#0E225C]" />
                 </div>
                 <div>
-                  <span className="text-xs uppercase font-bold text-[#800F32]">Opening Hours</span>
-                  <p className="text-sm font-bold text-[#50091D] mt-0.5">
+                  <span className="text-xs uppercase font-bold text-[#0E225C]">Opening Hours</span>
+                  <p className="text-sm font-bold text-[#000000] mt-0.5">
                     {settings.opening_hours}
                   </p>
-                  <p className="text-xs text-[#800F32] font-semibold mt-0.5">Open all 7 days a week</p>
+                  <p className="text-xs text-[#0E225C] font-semibold mt-0.5">Open all 7 days a week</p>
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-[#FFF8ED]/75 border border-[#D7A64D]/45 flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#D7A64D]/45 flex items-center justify-center shrink-0">
-                  <Store className="w-5 h-5 text-[#800F32]" />
+                  <Store className="w-5 h-5 text-[#0E225C]" />
                 </div>
                 <div>
-                  <span className="text-xs uppercase font-bold text-[#800F32]">Store Category</span>
-                  <p className="text-sm font-semibold text-[#50091D] mt-0.5">
+                  <span className="text-xs uppercase font-bold text-[#0E225C]">Store Category</span>
+                  <p className="text-sm font-semibold text-[#000000] mt-0.5">
                     {settings.category}
                   </p>
                 </div>
@@ -191,7 +191,7 @@ const ContactSection = () => {
               </ShinyButton>
               <a
                 href={`tel:${cleanPhone}`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-[#50091D] text-[#FFF8ED] border border-[#E6A832] hover:bg-[#800F32] transition-all text-center"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-[#0B1A4A] text-[#FFF8ED] border border-[#E6A832] hover:bg-[#0E225C] transition-all text-center"
               >
                 <Phone className="w-4 h-4 gold-icon-glow" />
                 <span>Call Now</span>
