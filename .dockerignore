@@ -1,0 +1,7 @@
+.git
+.vercel
+.env
+.env.local
+frontend
+*.bat
+README.md
