@@ -2,8 +2,8 @@ FROM php:8.2-cli-alpine
 
 WORKDIR /app
 
-# Install PDO MySQL extension required by backend/config/database.php
-RUN docker-php-ext-install pdo pdo_mysql
+# Install CA certificates (for TLS MySQL like TiDB Cloud) and PDO MySQL extension
+RUN apk add --no-cache ca-certificates && docker-php-ext-install pdo pdo_mysql
 
 # Copy backend and database files
 COPY backend ./backend
